@@ -42,7 +42,7 @@
       <p class="entry-tag">우리 아이의 학교생활, 가정에서 함께 지켜요.<br>회원가입 없이 바로 시작합니다.</p>
 
       <div class="privacy-note"><span class="ico" data-icon="lock"></span>
-        <span>이름·전화번호 등 개인정보를 요구하지 않습니다.<br>점검 결과는 <b>부모님만</b> 보실 수 있어요.</span>
+        <span>이름·전화번호를 받지 않습니다. 점검 결과는 <b>부모님만</b> 보실 수 있어요.<br>과정을 모두 마치면 학교와 자녀 학년만 운영자에게 알려집니다.</span>
       </div>
 
       <!-- STEP 1: 학교 코드 -->
@@ -54,7 +54,7 @@
         </div>
         <button class="btn btn-primary" id="btnVerify">확인</button>
         <p class="small tc mt8" id="codeMsg" style="min-height:22px;"></p>
-        <button class="btn btn-ghost" id="btnDemo" style="margin-top:4px;">학교 코드 없이 체험해 보기</button>
+        <button class="btn btn-ghost" id="btnDemo" style="margin-top:4px;">학교 코드 없이 시작하기</button>
       </div>
 
       <!-- STEP 2: 자녀 학년·반 -->
@@ -89,7 +89,7 @@
   <!-- ===== TOC: 코스 목차 (세션 있을 때) ===== -->
   <div id="tocSection" class="hidden">
     <h1 class="page-title"><span data-icon="book" style="color:var(--h-engage);"></span> 학부모 예방교육 코스</h1>
-    <p class="page-sub">모듈당 5~7분 · 5개 모듈을 모두 마치면 이수증이 발급됩니다</p>
+    <p class="page-sub">모듈당 5~7분 · 5개 모듈을 모두 마치면 학습 확인서를 받을 수 있습니다</p>
 
     <div class="card">
       <div class="progress-track"><div class="progress-fill" id="bar" style="width:0%"></div></div>
@@ -99,8 +99,8 @@
 
     <div class="card hidden" id="doneCard" style="border-color:var(--ok-line);background:var(--ok-bg);">
       <h2 style="color:var(--ok);"><span data-icon="sparkle"></span> 코스를 모두 마치셨어요!</h2>
-      <p class="desc" style="color:#1F6E4E;">수고하셨습니다. 짧은 의견을 남기고 이수증을 받아보세요.</p>
-      <a class="btn btn-coral mt16" href="survey.html">이수증 받으러 가기</a>
+      <p class="desc" style="color:#1F6E4E;">수고하셨습니다. 짧은 의견을 남기고 학습 확인서를 받아보세요.</p>
+      <a class="btn btn-coral mt16" href="survey.html">학습 확인서 받으러 가기</a>
     </div>
 
     <p class="small tc mt16">진행 상황은 이 기기(휴대폰)에 저장됩니다.</p>
@@ -165,11 +165,11 @@
       if (info) {
         verified = { code: code, name: info.name };
         setMsg('', false);
-        $('welcomeMsg').textContent = info.name + ' 학부모님, 환영합니다';
+        $('welcomeMsg').textContent = info.name ? info.name + ' 학부모님, 환영합니다' : '학부모님, 환영합니다';
         $('step1').style.display = 'none';
         $('step2').style.display = 'block';
       } else {
-        var hint = HomeDB.isLive() ? '' : ' (지금은 체험 모드만 가능해요 — 아래 체험하기를 눌러주세요)';
+        var hint = HomeDB.isLive() ? '' : ' (아래 "학교 코드 없이 시작하기"를 눌러 주세요)';
         setMsg('등록되지 않은 코드예요. 다시 확인해 주세요' + hint, true);
       }
     });
@@ -189,7 +189,7 @@
     sessionStorage.setItem('pe_schoolName', verified.name);
     sessionStorage.setItem('pe_grade', $('gradeSel').value);
     sessionStorage.setItem('pe_class', $('classSel').value);
-    /* 익명 진입 이벤트 (개인 식별 정보 없음, 체험은 집계 제외) */
+    /* 익명 진입 이벤트 (개인 식별 정보 없음, 학교 코드가 없으면 집계 제외) */
     HomeDB.logEnter();
     /* 세션 저장 완료 → TOC 표시 */
     $('gateSection').classList.add('hidden');

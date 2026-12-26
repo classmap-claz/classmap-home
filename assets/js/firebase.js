@@ -99,7 +99,7 @@
     verifySchool: function (code) {
       code = (code || '').trim().toUpperCase();
       if (!code) return Promise.resolve(null);
-      if (code === 'DEMO') return Promise.resolve({ name: '체험 학교', demo: true });
+      if (code === 'DEMO') return Promise.resolve({ name: '', demo: true });
       return ensureInit().then(function (db) {
         if (!db) return null;
         return db.ref('parentEdu/schools/' + code).once('value').then(function (snap) {
@@ -143,6 +143,14 @@
     logCourseDone: function () {
       var key = 'pe_evt_course_done';
       if (localStorage.getItem(key)) return Promise.resolve(false);
+      /* 과정 완료를 운영자에게 알림: 학교 이름과 학년만, 이름은 보내지 않음 (2026-12-27) */
+      try {
+        if (location.hostname === 'home.classmapcare.kr') fetch('https://claz.kr/api/course-done', {
+          method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ school: hasSchool() ? (sessionStorage.getItem('pe_schoolName') || school()) : '', grade: grade() })
+        }).catch(function () {});
+      } catch (e) {}
+      if (!hasSchool()) { localStorage.setItem(key, String(Date.now())); return Promise.resolve(false); }
       var p = logEvent('course_done', { withClass: true, once: key });
       bumpCounter('parentEdu/stats/' + school() + '/courseDoneCount');
       return p;
@@ -158,22 +166,10 @@
       }).catch(function () { return false; });
     },
 
-    logCert: function (data, consent) {
+    /* 발급 건수만 셈. 학부모·자녀 이름은 서버로 보내지 않음 (2026-12-27 대표 결정) */
+    logCert: function () {
       if (!hasSchool()) return Promise.resolve(false);
-      bumpCounter('parentEdu/stats/' + school() + '/certCount');
-      if (!consent) return Promise.resolve(true);
-      return ensureInit().then(function (db) {
-        if (!db) return false;
-        var row = {
-          parentName: data.parentName,
-          childGrade: data.childGrade,
-          childClass: data.childClass || '',
-          completedAt: data.completedAt,
-          consentAt: firebase.database.ServerValue.TIMESTAMP
-        };
-        if (data.childName) row.childName = data.childName;
-        return db.ref('parentEdu/certs/' + school()).push(row).then(function () { return true; });
-      }).catch(function () { return false; });
+      return bumpCounter('parentEdu/stats/' + school() + '/certCount');
     },
 
     getStats: function (code) {
@@ -207,12 +203,6 @@
       return ensureInit().then(function (db) {
         if (!db) return null;
         return db.ref('parentEdu/events/' + code).once('value').then(function (s) { return s.val(); });
-      }).catch(function () { return null; });
-    },
-    getCerts: function (code) {
-      return ensureInit().then(function (db) {
-        if (!db) return null;
-        return db.ref('parentEdu/certs/' + code).once('value').then(function (s) { return s.val(); });
       }).catch(function () { return null; });
     },
     getSurveys: function (code) {

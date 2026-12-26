@@ -147,14 +147,12 @@
       <a href="#sec-blog">블로그</a>
       <a href="#sec-content">콘텐츠</a>
       <a href="#sec-survey">인식조사</a>
-      <a href="#sec-cert">이수자</a>
       <a href="#sec-insight">인사이트</a>
     </nav>
 
     <div class="action-bar">
       <button id="btnRefresh"><span data-icon="sparkle"></span> 새로고침</button>
       <button onclick="window.print()"><span data-icon="doc"></span> 인쇄</button>
-      <button id="btnCSV"><span data-icon="download"></span> 이수자 CSV</button>
     </div>
 
     <!-- KPI -->
@@ -163,7 +161,7 @@
       <div class="kpi"><div class="kv" id="kParents">–</div><div class="ks" id="kRate"></div><div class="kl">참여 학부모<br>(기기 기준 추정치)</div></div>
       <div class="kpi"><div class="kv" id="kAvg">–</div><div class="kl">참여자당<br>평균 활동 수</div></div>
       <div class="kpi"><div class="kv" id="kCourse">–</div><div class="ks" id="kCourseRate"></div><div class="kl">코스 이수 완료</div></div>
-      <div class="kpi"><div class="kv" id="kCert">–</div><div class="ks" id="kCertSub"></div><div class="kl">이수증 발급</div></div>
+      <div class="kpi"><div class="kv" id="kCert">–</div><div class="kl">학습 확인서 발급</div></div>
     </div>
 
     <!-- Trend -->
@@ -179,7 +177,7 @@
     <!-- Funnel -->
     <div class="card">
       <h2 id="sec-funnel" class="section-title">전환 퍼널</h2>
-      <p class="desc" style="margin-bottom:12px;">진입부터 이수증까지, 각 단계의 전환율을 확인하세요.</p>
+      <p class="desc" style="margin-bottom:12px;">진입부터 학습 확인서까지, 각 단계의 전환율을 확인하세요.</p>
       <div id="funnelBox"></div>
     </div>
 
@@ -217,14 +215,6 @@
     <div class="card">
       <h2 id="sec-survey" class="section-title">학부모 인식 조사 (익명 집계)</h2>
       <div id="surveyBox" class="mt8"></div>
-    </div>
-
-    <!-- Certs -->
-    <div class="card">
-      <h2 id="sec-cert" class="section-title">이수자 명단 (제공 동의 건만)</h2>
-      <input type="text" class="search-box" id="certSearch" placeholder="이름으로 검색...">
-      <div style="overflow-x:auto;"><table id="certTable"></table></div>
-      <p class="small mt8">학부모가 학교 제공에 동의한 건만 표시됩니다.</p>
     </div>
 
     <!-- Insights -->
@@ -284,13 +274,12 @@
     Promise.all([
       HomeDB.getSchoolInfo(code),
       HomeDB.getEvents(code),
-      HomeDB.getCerts(code),
       HomeDB.getSurveys(code),
       HomeDB.getStats(code),
       HomeDB.getBlogViews(code),
       fetch('../blog/posts.json').then(function(r){return r.json();}).catch(function(){return [];})
     ]).then(function (r) {
-      render(code, r[0] || {}, r[1] || {}, r[2] || {}, r[3] || {}, r[4] || {}, r[5] || {}, r[6] || []);
+      render(code, r[0] || {}, r[1] || {}, r[2] || {}, r[3] || {}, r[4] || {}, r[5] || []);
     });
   }
 
@@ -305,9 +294,8 @@
   var GRADES = ['초1','초2','초3','초4','초5','초6','중1','중2','중3','고1','고2','고3'];
 
   /* ──── Render ──── */
-  function render(code, school, eventsObj, certsObj, surveysObj, statsObj, blogViewsObj, blogPosts) {
+  function render(code, school, eventsObj, surveysObj, statsObj, blogViewsObj, blogPosts) {
     var events = objToArr(eventsObj);
-    var certs  = objToArr(certsObj);
     var surveys = objToArr(surveysObj);
     var schoolName = school.name || code;
     var totalParents = Number((statsObj && statsObj.totalParents) || school.totalParents || 0);
@@ -354,14 +342,13 @@
     $('kAvg').textContent = nAll ? (doneEvents / nAll).toFixed(1) : '0';
     $('kCourse').textContent = nDone;
     $('kCourseRate').textContent = nAll > 0 ? pct(nDone, nAll) + ' 이수율' : '';
-    $('kCert').textContent = Math.max(certCountTotal, certs.length);
-    $('kCertSub').textContent = certs.length > 0 ? '동의 ' + certs.length + '건' : '';
+    $('kCert').textContent = certCountTotal;
 
     /* ── Trend ── */
     renderTrend(byDate);
 
     /* ── Funnel ── */
-    renderFunnel(nAll, nAct, nM1, nDone, Math.max(certCountTotal, certs.length));
+    renderFunnel(nAll, nAct, nM1, nDone, certCountTotal);
 
     /* ── Grade ── */
     renderGrade(events);
@@ -382,10 +369,9 @@
     renderSurvey(surveys);
 
     /* ── Certs ── */
-    renderCerts(certs);
 
     /* ── Insights ── */
-    renderInsights(nAll, nAct, nM1, nDone, totalParents, events, surveys, certs);
+    renderInsights(nAll, nAct, nM1, nDone, totalParents, events, surveys);
   }
 
   /* ──── Trend ──── */
@@ -419,7 +405,7 @@
       { label: '활동 시작', n: nAct, color: 'var(--h-observe)' },
       { label: '코스 시작', n: nM1, color: 'var(--h-mind)' },
       { label: '코스 이수', n: nDone, color: 'var(--h-engage)' },
-      { label: '이수증', n: nCert, color: 'var(--coral-deep)' }
+      { label: '학습 확인서', n: nCert, color: 'var(--coral-deep)' }
     ];
     var max = Math.max(nAll, 1);
     var html = '';
@@ -581,47 +567,8 @@
     $('surveyBox').innerHTML = html;
   }
 
-  /* ──── Certs ──── */
-  var _certs = [];
-  function renderCerts(certs) {
-    _certs = certs;
-    buildCertTable(certs);
-  }
-
-  function buildCertTable(list) {
-    $('certTable').innerHTML = list.length
-      ? '<tr><th>성명</th><th>자녀 학년·반</th><th>이수일</th></tr>' +
-        list.map(function (c) {
-          var gc = (c.childGrade || '') + (c.childClass ? ' ' + c.childClass + '반' : '');
-          return '<tr><td>' + esc(c.parentName || '') + '</td><td>' + gc + '</td><td>' + (c.completedAt || '') + '</td></tr>';
-        }).join('')
-      : '<tr><td class="small" style="font-weight:400;">동의된 이수 기록이 아직 없어요.</td></tr>';
-  }
-
-  $('certSearch').addEventListener('input', function () {
-    var q = this.value.trim();
-    if (!q) { buildCertTable(_certs); return; }
-    var filtered = _certs.filter(function (c) { return (c.parentName || '').indexOf(q) >= 0; });
-    buildCertTable(filtered);
-  });
-
-  /* ──── CSV Export ──── */
-  $('btnCSV').addEventListener('click', function () {
-    if (!_certs.length) { alert('동의된 이수 기록이 없습니다.'); return; }
-    var header = '성명,자녀 학년,자녀 반,이수일\n';
-    var rows = _certs.map(function (c) {
-      return [csvSafe(c.parentName), csvSafe(c.childGrade), csvSafe(c.childClass), csvSafe(c.completedAt)].join(',');
-    }).join('\n');
-    var blob = new Blob(['﻿' + header + rows], { type: 'text/csv;charset=utf-8;' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url; a.download = _code + '_이수자명단.csv';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  });
-
   /* ──── Insights ──── */
-  function renderInsights(nAll, nAct, nM1, nDone, totalParents, events, surveys, certs) {
+  function renderInsights(nAll, nAct, nM1, nDone, totalParents, events, surveys) {
     var insights = [];
 
     /* 참여율 */
@@ -675,11 +622,6 @@
       if (highest.n > 0 && lowest.n / highest.n < 0.3) {
         insights.push({ type: 'action', text: '<b>' + lowest.g + '</b> 참여(' + lowest.n + '명)가 가장 적습니다. 해당 학년 담임에게 별도 안내를 부탁해 보세요.' });
       }
-    }
-
-    /* 이수증 미발급 */
-    if (nDone > 0 && certs.length < nDone * 0.5) {
-      insights.push({ type: 'action', text: '코스 이수자 중 이수증(학교 제공 동의)이 <b>' + Math.round(certs.length / nDone * 100) + '%</b>만 발급됐습니다. 이수증 발급 안내를 강화해 보세요.' });
     }
 
     /* 인식조사 */
