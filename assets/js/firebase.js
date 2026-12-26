@@ -251,23 +251,16 @@
       }).catch(function () { return null; });
     },
 
+    /* 학교 등록 신청: 데이터베이스에 직접 쓰지 않고 서버로 보냄. 대표만 볼 수 있는 곳에 저장 (2026-12-27) */
     submitApplication: function (data) {
-      return ensureInit().then(function (db) {
-        if (!db) return { ok: false, error: '데이터 연결 실패' };
-        var row = {
-          name: data.name,
-          level: data.level,
-          totalParents: Number(data.totalParents) || 0,
-          adminName: data.adminName,
-          email: data.email,
-          phone: data.phone || '',
-          message: data.message || '',
-          status: 'pending',
-          createdAt: firebase.database.ServerValue.TIMESTAMP
-        };
-        return db.ref('parentEdu/applications').push(row)
-          .then(function () { return { ok: true }; });
-      }).catch(function (e) { return { ok: false, error: e.message || '신청 실패' }; });
+      var ERR = { school: '학교 이름을 확인해 주세요', level: '학교급을 선택해 주세요', total: '전체 가정 수를 확인해 주세요', name: '담당자 이름을 확인해 주세요',
+        email: '이메일 주소를 확인해 주세요', agree: '개인정보 수집에 동의해 주세요', rrn: '주민등록번호는 적지 말아 주세요', busy: '신청이 많이 들어왔습니다. 한 시간 뒤에 다시 보내 주세요' };
+      var fail = '신청을 보내지 못했습니다. classmap@claz.kr로 알려 주세요';
+      return fetch('https://claz.kr/api/home-apply', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+      }).then(function (r) { return r.json(); }).then(function (r) {
+        return r && r.ok ? { ok: true } : { ok: false, error: ERR[r && r.error] || fail };
+      }).catch(function () { return { ok: false, error: fail }; });
     },
 
     getSchoolDirectory: function () {

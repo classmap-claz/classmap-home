@@ -43,6 +43,11 @@
   .msg { text-align: center; font-size: 0.85rem; min-height: 24px; margin-top: 8px; }
   .msg.err { color: var(--risk); }
   .msg.ok { color: var(--ok); }
+  .agree-box { background: #F6F8FB; border-radius: 12px; padding: 14px 16px; margin: 4px 0 16px; font-size: .85rem; line-height: 1.6; word-break: keep-all; }
+  .agree-box p { margin: 0 0 6px; }
+  .agree-box ul { margin: 0; padding-left: 18px; }
+  .agree-row { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; padding: 8px 0; font-weight: 600; cursor: pointer; }
+  .agree-row input { width: 22px; height: 22px; flex: none; margin: 0; }
 
   .result-box { display: none; text-align: center; padding: 32px 16px; }
   .result-box h2 { font-size: 1.3rem; color: var(--navy-deep); margin-bottom: 12px; }
@@ -131,7 +136,7 @@
           <input type="text" id="adminName" placeholder="홍길동">
         </div>
         <div class="field">
-          <label for="adminPhone">연락처</label>
+          <label for="adminPhone">연락처 <span style="font-weight:400;color:var(--muted);">(선택)</span></label>
           <input type="tel" id="adminPhone" placeholder="010-1234-5678">
         </div>
       </div>
@@ -143,6 +148,17 @@
       <div class="field">
         <label for="adminMsg">요청사항 <span style="font-weight:400;color:var(--muted);">(선택)</span></label>
         <textarea id="adminMsg" placeholder="예: 학부모 교육 행사에서 사용하려고 합니다." rows="2"></textarea>
+      </div>
+      <div class="agree-box">
+        <p><b>개인정보 수집 안내</b></p>
+        <ul>
+          <li>받는 정보: 담당자 이름, 이메일(필수) / 연락처, 요청사항(선택)</li>
+          <li>쓰는 곳: 등록 확인과 학교 코드 안내</li>
+          <li>보관 기간: 신청한 날부터 1년. 지나면 자동으로 지웁니다.</li>
+          <li>보관 장소: Google LLC(미국) 서버에 암호화된 통신으로 보내 저장합니다.</li>
+          <li>동의하지 않으셔도 되지만, 이 양식으로는 신청할 수 없습니다. 이 경우 02-401-0142로 전화해 주세요. 삭제 요청은 classmap@claz.kr로 받습니다.</li>
+        </ul>
+        <label class="agree-row"><input type="checkbox" id="agree"> <span>위 내용을 읽었고, 개인정보 수집과 국외 보관에 동의합니다.</span></label>
       </div>
       <button class="btn-reg" id="btnSubmit">등록 신청하기</button>
       <p class="msg" id="regMsg"></p>
@@ -192,6 +208,7 @@
     if (!total || Number(total) < 1) return '전체 가정 수를 입력해 주세요';
     if (!adminName) return '담당자 이름을 입력해 주세요';
     if (!email || email.indexOf('@') < 0) return '올바른 이메일을 입력해 주세요';
+    if (!$('agree').checked) return '개인정보 수집에 동의해 주세요';
     return null;
   }
 
@@ -211,7 +228,8 @@
       adminName: $('adminName').value.trim(),
       email: $('adminEmail').value.trim(),
       phone: $('adminPhone').value.trim(),
-      message: $('adminMsg').value.trim()
+      message: $('adminMsg').value.trim(),
+      agree: $('agree').checked
     }).then(function (result) {
       btn.disabled = false;
       btn.textContent = '등록 신청하기';
