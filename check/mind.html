@@ -3,18 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>우리 아이 마음 맞히기 — ClassMap HOME</title>
-  <link rel="canonical" href="https://home.classmapcare.kr/check/mind.html">
-  <meta property="og:locale" content="ko_KR">
-  <meta property="og:site_name" content="ClassMap HOME">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="우리 아이 마음 맞히기">
-  <meta property="og:description" content="">
-  <meta property="og:url" content="https://home.classmapcare.kr/check/mind.html">
-  <meta property="og:image" content="https://images.pexels.com/photos/7055095/pexels-photo-7055095.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200">
-  <meta name="twitter:card" content="summary_large_image">
+<!--seo-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-5oz2yzcEaJp2O+vAIpVUFGbxHjGXNCO3sATV2TyQOu0=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app https://*.firebaseio.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://claz.kr https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseio.com wss://*.firebaseio.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="description" content="부모가 짐작한 자녀의 마음과 자녀의 답을 나란히 봅니다. 두 사람의 답은 이 기기 밖으로 나가지 않습니다.">
+<link rel="canonical" href="https://home.classmapcare.kr/check/mind.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="ClassMap HOME">
+<meta property="og:type" content="website">
+<meta property="og:title" content="마음 맞히기: 부모와 자녀가 함께 하는 대화 도구">
+<meta property="og:description" content="부모가 짐작한 자녀의 마음과 자녀의 답을 나란히 봅니다. 두 사람의 답은 이 기기 밖으로 나가지 않습니다.">
+<meta property="og:url" content="https://home.classmapcare.kr/check/mind.html">
+<meta property="og:image" content="https://home.classmapcare.kr/assets/img/og/mind.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#FCF5E9">
+<link rel="icon" href="../assets/icon/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../assets/icon/icon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://claz.kr/#org", "name": "주식회사 클래즈", "alternateName": "CLAZ", "url": "https://claz.kr", "email": "classmap@claz.kr"}, {"@type": "WebPage", "url": "https://home.classmapcare.kr/check/mind.html", "name": "마음 맞히기: 부모와 자녀가 함께 하는 대화 도구", "description": "부모가 짐작한 자녀의 마음과 자녀의 답을 나란히 봅니다. 두 사람의 답은 이 기기 밖으로 나가지 않습니다.", "inLanguage": "ko", "publisher": {"@id": "https://claz.kr/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "처음", "item": "https://home.classmapcare.kr/"}, {"@type": "ListItem", "position": 2, "name": "살펴보기", "item": "https://home.classmapcare.kr/check/"}, {"@type": "ListItem", "position": 3, "name": "마음 맞히기: 부모와 자녀가 함께 하는 대화 도구", "item": "https://home.classmapcare.kr/check/mind.html"}]}]}</script>
+<!--/seo-->
+<title>마음 맞히기: 부모와 자녀가 함께 하는 대화 도구 | ClassMap HOME</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20260827">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261228a">
 <style>
   .match-summary { text-align: center; padding: 26px 20px; background: linear-gradient(120deg, #EEF2F9, #FFF6ED); border: 1px solid #DCE3F1; border-radius: var(--radius); margin-bottom: 14px; }
   .match-summary .big { font-size: 1.7rem; font-weight: 800; color: var(--navy-deep); }
@@ -30,20 +44,13 @@
 <body>
 <div id="site-nav"></div>
 
-<div class="wrap" id="app">
+<div class="wrap mv" id="app">
   <div id="levelPick" class="card">
     <h2 style="font-size:1rem;">자녀의 학교급을 선택해 주세요</h2>
-    <div class="level-select">
-      <button class="level-btn" data-level="elem">
-        <div class="lb-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--navy-soft)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
-        <div class="lb-title">초등학생</div>
-        <div class="lb-desc">1~6학년</div>
-      </button>
-      <button class="level-btn" data-level="mid">
-        <div class="lb-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--navy-soft)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div>
-        <div class="lb-title">중·고등학생</div>
-        <div class="lb-desc">중1~고3</div>
-      </button>
+    <div class="level-tabs">
+      <button class="level-tab level-btn" data-level="elem">초등학교</button>
+      <button class="level-tab level-btn" data-level="mid">중학교</button>
+      <button class="level-tab level-btn" data-level="high">고등학교</button>
     </div>
   </div>
 </div>
@@ -52,19 +59,19 @@
 <div class="gate-screen" id="gate">
   <div class="gate-ico"><span data-icon="handover"></span></div>
   <h2>이제 휴대폰을<br>자녀에게 건네주세요</h2>
-  <p>부모님의 예측은 화면에서 숨겨졌어요.<br>자녀가 10개 질문에 스스로 답하면,<br>서로의 마음이 얼마나 닿아 있는지 보여드릴게요.</p>
-  <button class="btn btn-coral" style="max-width:300px;" id="btnHandover">자녀에게 건넸어요 — 시작하기</button>
-  <button class="btn" style="max-width:300px;margin-top:10px;background:rgba(255,255,255,.15);color:#fff;" id="btnLater">지금은 자녀가 없어요 — 저장하고 나중에</button>
+  <p>부모님의 답은 화면에서 숨겼습니다.<br>자녀가 질문 10개에 답하면<br>두 사람의 답을 나란히 보여 드립니다.</p>
+  <button class="btn btn-coral" style="max-width:300px;" id="btnHandover">자녀가 시작하기</button>
+  <button class="btn" style="max-width:300px;margin-top:10px;background:rgba(255,255,255,.15);color:#fff;" id="btnLater">저장하고 나중에 하기</button>
 </div>
 
 <div id="site-footer"></div>
 
-<script src="../assets/js/icons.js"></script>
+<script src="../assets/js/icons.js?v=20261228a"></script>
 <script src="../assets/js/firebase-config.js"></script>
-<script src="../assets/js/firebase.js"></script>
-<script src="../assets/js/progress.js"></script>
-<script src="../assets/js/quiz.js"></script>
-<script src="../assets/js/nav.js"></script>
+<script src="../assets/js/firebase.js?v=20261228a"></script>
+<script src="../assets/js/progress.js?v=20261228a"></script>
+<script src="../assets/js/quiz.js?v=20261228a"></script>
+<script src="../assets/js/nav.js?v=20261228a"></script>
 <script>
 (function () {
   'use strict';
@@ -73,49 +80,69 @@
   PE.renderSchoolChip();
 
   var ITEMS_ELEM = [
-    ['우리 아이는 학교에서 힘든 일이 있으면 나에게 말한다', '나는 학교에서 힘든 일이 있으면 부모님께 말한다'],
-    ['우리 아이는 반에서 마음을 터놓는 친구가 있다', '나는 반에서 마음을 터놓는 친구가 있다'],
-    ['우리 아이는 쉬는 시간에 함께 어울릴 친구가 있다', '나는 쉬는 시간에 함께 어울릴 친구가 있다'],
-    ['우리 아이는 친구와 놀다가 속상한 일을 겪은 적이 있다', '나는 친구와 놀다가 속상한 일을 겪은 적이 있다'],
-    ['우리 아이는 반에서 괴롭힘을 본 적이 있다', '나는 우리 반에서 괴롭힘을 본 적이 있다'],
-    ['우리 아이는 학교에 가는 것을 즐거워한다', '나는 학교에 가는 것이 즐겁다'],
-    ['우리 아이는 고민이 있을 때 말할 어른이 있다', '나는 고민이 있을 때 말할 어른이 있다'],
-    ['우리 아이는 친구에게 놀림을 받아도 참는 편이다', '나는 친구에게 놀림을 받아도 참는 편이다'],
-    ['우리 아이는 부모가 자기 학교생활에 관심이 있다고 느낀다', '나는 부모님이 내 학교생활에 관심이 있다고 느낀다'],
-    ['우리 아이는 요즘 걱정되는 일이 있다', '나는 요즘 걱정되는 일이 있다']
+    ['자녀는 학교에서 힘든 일이 있으면 나에게 말한다', '나는 학교에서 힘든 일이 있으면 부모님께 말한다'],
+    ['자녀는 반에서 마음을 터놓는 친구가 있다', '나는 반에서 마음을 터놓는 친구가 있다'],
+    ['자녀는 쉬는 시간에 함께 어울릴 친구가 있다', '나는 쉬는 시간에 함께 어울릴 친구가 있다'],
+    ['자녀는 친구와 놀다가 속상한 일을 겪은 적이 있다', '나는 친구와 놀다가 속상한 일을 겪은 적이 있다'],
+    ['자녀는 반에서 학교폭력을 본 적이 있다', '나는 우리 반에서 학교폭력을 본 적이 있다'],
+    ['자녀는 학교에 가는 것을 즐거워한다', '나는 학교에 가는 것이 즐겁다'],
+    ['자녀는 고민이 있을 때 말할 어른이 있다', '나는 고민이 있을 때 말할 어른이 있다'],
+    ['자녀는 친구에게 놀림을 받아도 참는 편이다', '나는 친구에게 놀림을 받아도 참는 편이다'],
+    ['자녀는 부모가 자기 학교생활에 관심이 있다고 느낀다', '나는 부모님이 내 학교생활에 관심이 있다고 느낀다'],
+    ['자녀는 요즘 걱정되는 일이 있다', '나는 요즘 걱정되는 일이 있다']
+  ];
+  var ITEMS_HIGH = [
+    ['자녀는 학교에서 힘든 일이 있으면 나에게 말한다', '나는 학교에서 힘든 일이 있으면 부모님께 말한다'],
+    ['자녀는 학교에 마음을 터놓는 친구가 있다', '나는 학교에 마음을 터놓는 친구가 있다'],
+    ['자녀는 점심을 함께 먹는 친구가 있다', '나는 점심을 함께 먹는 친구가 있다'],
+    ['자녀는 SNS나 익명 게시판에서 불편한 일을 겪은 적이 있다', '나는 SNS나 익명 게시판에서 불편한 일을 겪은 적이 있다'],
+    ['자녀는 학교에서 학교폭력을 본 적이 있다', '나는 학교에서 학교폭력을 본 적이 있다'],
+    ['자녀는 학교에서 지내는 것이 편하다', '나는 학교에서 지내는 것이 편하다'],
+    ['자녀는 고민이 있을 때 말할 어른이 있다', '나는 고민이 있을 때 말할 어른이 있다'],
+    ['자녀는 친구의 말이나 행동이 불편해도 참는 편이다', '나는 친구의 말이나 행동이 불편해도 참는 편이다'],
+    ['자녀는 부모가 성적 말고 학교생활에도 관심이 있다고 느낀다', '나는 부모님이 성적 말고 내 학교생활에도 관심이 있다고 느낀다'],
+    ['자녀는 요즘 걱정되는 일이 있다', '나는 요즘 걱정되는 일이 있다']
   ];
   var ITEMS_MID = [
-    ['우리 아이는 학교에서 힘든 일이 있으면 나에게 말한다', '나는 학교에서 힘든 일이 있으면 부모님께 말한다'],
-    ['우리 아이는 반에서 마음을 터놓는 친구가 있다', '나는 반에서 마음을 터놓는 친구가 있다'],
-    ['우리 아이는 쉬는 시간에 함께 어울릴 친구가 있다', '나는 쉬는 시간에 함께 어울릴 친구가 있다'],
-    ['우리 아이는 단체 대화방(단톡)에서 불편한 일을 겪은 적이 있다', '나는 단체 대화방(단톡)에서 불편한 일을 겪은 적이 있다'],
-    ['우리 아이는 반에서 괴롭힘을 본 적이 있다', '나는 우리 반에서 괴롭힘을 본 적이 있다'],
-    ['우리 아이는 학교에 가는 것을 즐거워한다', '나는 학교에 가는 것이 즐겁다'],
-    ['우리 아이는 고민이 있을 때 말할 어른이 있다', '나는 고민이 있을 때 말할 어른이 있다'],
-    ['우리 아이는 친구에게 놀림을 받아도 참는 편이다', '나는 친구에게 놀림을 받아도 참는 편이다'],
-    ['우리 아이는 부모가 자기 학교생활에 관심이 있다고 느낀다', '나는 부모님이 내 학교생활에 관심이 있다고 느낀다'],
-    ['우리 아이는 요즘 걱정되는 일이 있다', '나는 요즘 걱정되는 일이 있다']
+    ['자녀는 학교에서 힘든 일이 있으면 나에게 말한다', '나는 학교에서 힘든 일이 있으면 부모님께 말한다'],
+    ['자녀는 반에서 마음을 터놓는 친구가 있다', '나는 반에서 마음을 터놓는 친구가 있다'],
+    ['자녀는 쉬는 시간에 함께 어울릴 친구가 있다', '나는 쉬는 시간에 함께 어울릴 친구가 있다'],
+    ['자녀는 단체 대화방에서 불편한 일을 겪은 적이 있다', '나는 단체 대화방에서 불편한 일을 겪은 적이 있다'],
+    ['자녀는 반에서 학교폭력을 본 적이 있다', '나는 우리 반에서 학교폭력을 본 적이 있다'],
+    ['자녀는 학교에 가는 것을 즐거워한다', '나는 학교에 가는 것이 즐겁다'],
+    ['자녀는 고민이 있을 때 말할 어른이 있다', '나는 고민이 있을 때 말할 어른이 있다'],
+    ['자녀는 친구에게 놀림을 받아도 참는 편이다', '나는 친구에게 놀림을 받아도 참는 편이다'],
+    ['자녀는 부모가 자기 학교생활에 관심이 있다고 느낀다', '나는 부모님이 내 학교생활에 관심이 있다고 느낀다'],
+    ['자녀는 요즘 걱정되는 일이 있다', '나는 요즘 걱정되는 일이 있다']
   ];
   var LABELS = ['전혀 아니다', '아니다', '그렇다', '매우 그렇다'];
   var RISK_RULES_ELEM = [
-    [0, 'low',  '아이가 힘든 일을 부모에게 말하지 않는다고 답했어요.'],
-    [3, 'high', '아이가 친구와 놀다가 속상한 일을 겪은 적이 있다고 답했어요.'],
-    [4, 'high', '아이가 반에서 괴롭힘을 본 적이 있다고 답했어요.'],
-    [6, 'low',  '아이가 고민을 말할 어른이 없다고 느끼고 있어요.'],
-    [7, 'high', '아이가 놀림을 받아도 참는 편이라고 답했어요.'],
-    [9, 'high', '아이가 요즘 걱정되는 일이 있다고 답했어요.']
+    [0, 'low',  '힘든 일을 부모에게 말하지 않는다고 답했습니다.'],
+    [3, 'high', '친구와 놀다가 속상한 일을 겪은 적이 있다고 답했습니다.'],
+    [4, 'high', '반에서 학교폭력을 본 적이 있다고 답했습니다.'],
+    [6, 'low',  '고민을 말할 어른이 없다고 답했습니다.'],
+    [7, 'high', '놀림을 받아도 참는 편이라고 답했습니다.'],
+    [9, 'high', '요즘 걱정되는 일이 있다고 답했습니다.']
   ];
   var RISK_RULES_MID = [
-    [0, 'low',  '아이가 힘든 일을 부모에게 말하지 않는다고 답했어요.'],
-    [3, 'high', '아이가 단톡방에서 불편한 일을 겪은 적이 있다고 답했어요.'],
-    [4, 'high', '아이가 반에서 괴롭힘을 본 적이 있다고 답했어요.'],
-    [6, 'low',  '아이가 고민을 말할 어른이 없다고 느끼고 있어요.'],
-    [7, 'high', '아이가 놀림을 받아도 참는 편이라고 답했어요.'],
-    [9, 'high', '아이가 요즘 걱정되는 일이 있다고 답했어요.']
+    [0, 'low',  '힘든 일을 부모에게 말하지 않는다고 답했습니다.'],
+    [3, 'high', '단체 대화방에서 불편한 일을 겪은 적이 있다고 답했습니다.'],
+    [4, 'high', '반에서 학교폭력을 본 적이 있다고 답했습니다.'],
+    [6, 'low',  '고민을 말할 어른이 없다고 답했습니다.'],
+    [7, 'high', '놀림을 받아도 참는 편이라고 답했습니다.'],
+    [9, 'high', '요즘 걱정되는 일이 있다고 답했습니다.']
+  ];
+  var RISK_RULES_HIGH = [
+    [0, 'low',  '힘든 일을 부모에게 말하지 않는다고 답했습니다.'],
+    [3, 'high', 'SNS나 익명 게시판에서 불편한 일을 겪은 적이 있다고 답했습니다.'],
+    [4, 'high', '학교에서 학교폭력을 본 적이 있다고 답했습니다.'],
+    [6, 'low',  '고민을 말할 어른이 없다고 답했습니다.'],
+    [7, 'high', '친구 때문에 불편해도 참는 편이라고 답했습니다.'],
+    [9, 'high', '요즘 걱정되는 일이 있다고 답했습니다.']
   ];
   var currentLevel = null;
   var ITEMS, RISK_RULES;
-  var GAP_TIP = '이 부분은 아이와 이야기 나눠볼 지점이에요. 새로 알게 된 부분이라는 건, 대화의 문이 하나 더 열렸다는 뜻입니다.';
+  var GAP_TIP = '서로 다르게 답한 곳입니다. 오늘 이야기해 볼 만합니다.';
 
   var app = document.getElementById('app');
   var parentAns = null;
@@ -134,8 +161,8 @@
   /* ---------- 화면들 ---------- */
   function setLevel(level) {
     currentLevel = level;
-    ITEMS = level === 'elem' ? ITEMS_ELEM : ITEMS_MID;
-    RISK_RULES = level === 'elem' ? RISK_RULES_ELEM : RISK_RULES_MID;
+    ITEMS = ({ elem: ITEMS_ELEM, mid: ITEMS_MID, high: ITEMS_HIGH })[level];
+    RISK_RULES = ({ elem: RISK_RULES_ELEM, mid: RISK_RULES_MID, high: RISK_RULES_HIGH })[level];
     document.getElementById('levelPick').classList.add('hidden');
     showIntro();
   }
@@ -143,13 +170,13 @@
   function showIntro() {
     var saved = null;
     try { saved = JSON.parse(localStorage.getItem('pe_mind_parent') || 'null'); } catch (e) {}
-    var levelLabel = currentLevel === 'elem' ? '초등학생' : '중·고등학생';
+    var levelLabel = PE.levelLabel(currentLevel);
     app.innerHTML =
-      '<h1 class="page-title">' + PEIcon('heart') + ' 우리 아이 마음 맞히기</h1>' +
-      '<p class="page-sub">부모님이 먼저 예측하고, 아이가 직접 답해요. 10문항 × 2</p>' +
-      '<div class="privacy-note">' + PEIcon('lock', 'ico') + '<span><b>모든 응답과 결과는 이 화면에서만 보입니다.</b><br>학교는 물론, 저희 서버에도 저장되지 않아요.</span></div>' +
-      '<div class="card"><h2>이렇게 진행돼요</h2>' +
-      '<p class="desc" style="line-height:2;">① 부모님이 "우리 아이라면 어떻게 답할까" 예측<br>② 휴대폰을 자녀에게 전달 (예측은 숨겨져요)<br>③ 자녀가 같은 질문에 직접 응답<br>④ 함께 결과 확인 — 마음이 닿은 곳, 어긋난 곳</p>' +
+      '<h1 class="page-title">' + '마음 맞히기</h1><img class="art art-in" src="../assets/img/art/mind.webp" alt="">' +
+      '<p class="page-sub">부모가 먼저 맞혀 보고, 자녀가 직접 답합니다.</p>' +
+      '<div class="privacy-note">' + PEIcon('lock', 'ico') + '<span><b>모든 응답과 결과는 이 화면에서만 보입니다.</b><br>학교에 전달되지 않고 서버에도 저장되지 않습니다.</span></div>' +
+      '<div class="card"><h2>이렇게 합니다</h2>' +
+      '<p class="desc" style="line-height:2;">① 부모님이 "자녀라면 어떻게 답할까" 예측<br>② 휴대폰을 자녀에게 전달 (예측은 숨깁니다)<br>③ 자녀가 같은 질문에 직접 응답<br>④ 함께 결과 확인 — 마음이 닿은 곳, 어긋난 곳</p>' +
       '<button class="btn btn-coral mt16" id="btnBegin">부모님 예측 시작하기</button>' +
       (saved ? '<button class="btn btn-primary mt8" id="btnResume">저장된 예측으로 이어하기 (' + PE.fmtDate(new Date(saved.ts)) + ')</button>' : '') +
       '</div>';
@@ -162,15 +189,15 @@
 
   function showParentStep() {
     app.innerHTML =
-      '<p class="step-indicator">STEP 1 — 부모님 예측</p>' +
-      '<h1 class="page-title">우리 아이라면<br>어떻게 답할까요?</h1>' +
-      '<p class="page-sub">정답을 맞히는 시험이 아니에요. 편하게 예측해 보세요.</p>' +
+      '<p class="step-indicator">1 부모님이 답하기</p>' +
+      '<h1 class="page-title">자녀라면<br>어떻게 답할까요?</h1>' +
+      '<p class="page-sub">시험이 아닙니다. 떠오르는 대로 골라 주세요.</p>' +
       '<div class="card"><div id="parentMount"></div></div>';
     ScaleCheck({
       mount: '#parentMount',
       items: ITEMS.map(function (p) { return p[0]; }),
       labels: LABELS,
-      submitText: '예측 완료 — 다음 단계',
+      submitText: '다음',
       onResult: function (answers) {
         parentAns = answers;
         showGate();
@@ -193,15 +220,15 @@
     localStorage.setItem('pe_mind_parent', JSON.stringify({ answers: parentAns, ts: Date.now() }));
     document.getElementById('gate').classList.remove('show');
     app.innerHTML =
-      '<div class="card mt24 tc"><h2>' + PEIcon('bookmark') + ' 예측을 저장했어요</h2>' +
-      '<p class="desc">자녀와 함께할 수 있을 때 이 페이지에 다시 들어오면<br>"이어하기"로 바로 시작할 수 있어요.</p>' +
-      '<a class="btn btn-primary mt16" href="../index.html">홈으로</a></div>';
+      '<div class="card mt24 tc"><h2>' + PEIcon('bookmark') + ' 답을 저장했습니다</h2>' +
+      '<p class="desc">자녀와 함께 있을 때 이 화면을 다시 열면<br>이어서 할 수 있습니다.</p>' +
+      '<a class="btn btn-primary mt16" href="../index.html">처음으로</a></div>';
     window.scrollTo(0, 0);
   });
 
   function showChildNotice() {
     app.innerHTML =
-      '<p class="step-indicator">STEP 2 — 자녀 응답</p>' +
+      '<p class="step-indicator">2 자녀가 답하기</p>' +
       '<h1 class="page-title">안녕! 반가워요</h1>' +
       '<div class="card"><p class="desc" style="font-size:0.95rem;line-height:1.9;">' +
       '지금부터 학교생활에 대한 질문 10개가 나와요.<br>' +
@@ -215,7 +242,7 @@
 
   function showChildStep() {
     app.innerHTML =
-      '<p class="step-indicator">STEP 2 — 자녀 응답</p>' +
+      '<p class="step-indicator">2 자녀가 답하기</p>' +
       '<h1 class="page-title">나의 이야기</h1>' +
       '<p class="page-sub">솔직하게, 나의 요즘 모습대로 답해주세요</p>' +
       '<div class="card"><div id="childMount"></div></div>';
@@ -223,7 +250,7 @@
       mount: '#childMount',
       items: ITEMS.map(function (p) { return p[1]; }),
       labels: LABELS,
-      submitText: '다 했어요 — 결과 보기',
+      submitText: '다 했어요',
       onResult: function (childAns) { showResult(childAns); }
     });
     window.scrollTo(0, 0);
@@ -249,43 +276,43 @@
     });
 
     var html =
-      '<p class="step-indicator">STEP 3 — 결과</p>' +
-      '<h1 class="page-title">서로의 마음, 확인해 볼까요</h1>' +
-      '<div class="privacy-note">' + PEIcon('lock', 'ico') + '<span><b>이 결과는 이 화면에서만 보입니다.</b> 학교에도, 서버에도 저장되지 않아요.</span></div>' +
+      '<p class="step-indicator">3 결과</p>' +
+      '<h1 class="page-title">두 사람의 답</h1>' +
+      '<div class="privacy-note">' + PEIcon('lock', 'ico') + '<span><b>이 결과는 이 화면에서만 보입니다.</b> 학교에도, 서버에도 저장되지 않습니다.</span></div>' +
       '<div class="match-summary"><div class="big">10개 중 <b>' + matches + '개</b></div>' +
       '<p class="small mt8">' + (matches >= 7
-        ? '부모님이 아이 마음을 많이 맞혔어요! 평소 대화가 잘 닿고 있다는 신호예요.'
+        ? '자녀의 답을 많이 맞히셨습니다.'
         : matches >= 4
-        ? '부모님이 아이 마음을 절반쯤 맞혔어요. 어긋난 부분이 오늘의 대화 주제예요.'
-        : '어긋난 부분이 꽤 있었네요. 괜찮아요 — 오늘 알게 된 것이 가장 큰 수확이에요.') + '</p></div>';
+        ? '절반쯤 맞히셨습니다. 다르게 답한 곳을 함께 이야기해 보세요.'
+        : '많이 달라도 괜찮습니다. 몰랐던 것을 오늘 알게 되었습니다.') + '</p></div>';
 
     if (bigGaps.length) {
-      html += '<div class="card"><h2 style="font-size:0.98rem;">마음이 어긋난 지점</h2><p class="desc" style="margin-bottom:12px;">' + GAP_TIP + '</p>' +
+      html += '<div class="card"><h2 style="font-size:0.98rem;">다르게 답한 곳</h2><p class="desc" style="margin-bottom:12px;">' + GAP_TIP + '</p>' +
         bigGaps.map(function (g) {
           return '<div class="gap-card"><div class="gq">' + ITEMS[g.i][1] + '</div>' +
-            '<div class="gvs"><span>부모님 예측<b>' + LABELS[parentAns[g.i]] + '</b></span>' +
-            '<span>아이의 답<b>' + LABELS[childAns[g.i]] + '</b></span></div></div>';
+            '<div class="gvs"><span>부모님의 답<b>' + LABELS[parentAns[g.i]] + '</b></span>' +
+            '<span>자녀의 답<b>' + LABELS[childAns[g.i]] + '</b></span></div></div>';
         }).join('') + '</div>';
     }
 
     if (riskNotes.length) {
       html += '<div class="card" style="border-color:var(--warn-line);background:var(--warn-bg);">' +
-        '<h2 style="font-size:0.98rem;color:#7A5010;">함께 이야기 나눠주세요</h2>' +
+        '<h2 style="font-size:0.98rem;color:#7A5010;">함께 이야기해 주세요</h2>' +
         '<p class="desc" style="color:#7A5010;">' + riskNotes.map(function (n) { return '· ' + n; }).join('<br>') + '</p>' +
-        '<p class="small mt8" style="color:#7A5010;">단정하지 말고, 오늘 저녁 편안한 순간에 물어봐 주세요. 도움이 필요하면 <a href="../guide/index.html" style="font-weight:700;">대응 가이드</a> 또는 상담 채널(117 · 1388)을 이용하세요.</p></div>';
+        '<p class="small mt8" style="color:#7A5010;">단정하지 말고, 오늘 저녁 편안한 순간에 물어봐 주세요. 도움이 필요하면 <a href="../guide/index.html" style="font-weight:700;">급할 때</a> 화면을 보거나 117, 1388에 전화하세요.</p></div>';
     }
 
     html += '<div id="courseInvite" class="card mt16" style="display:none">' +
-      '<h2>학교에서 받은 코드가 있다면</h2>' +
-      '<p class="desc">예방교육 코스(30분)를 마치면 학습 확인서를 받을 수 있습니다.</p>' +
-      '<a href="../course/index.html" class="btn btn-primary btn-sm mt8">코스 시작하기</a></div>';
+      '<h2>여섯 단원으로 배우기</h2>' +
+      '<p class="desc">모두 마치면 학습 확인서를 받을 수 있습니다.</p>' +
+      '<a href="../course/index.html" class="btn btn-primary btn-sm mt8">배우기</a></div>';
 
-    html += '<div class="card"><h2 style="font-size:0.98rem;">오늘의 다음 걸음</h2>' +
+    html += '<div class="card"><h2 style="font-size:0.98rem;">이어서 볼 것</h2>' +
       '<p class="desc">' + (bigGaps.length
-        ? '어긋난 지점을 발견한 지금이 대화를 배울 최적의 순간이에요.'
-        : '마음이 잘 닿고 있어요. 대화의 기술을 더해 이 연결을 지켜주세요.') + '</p>' +
-      '<a class="btn btn-coral mt16" href="../course/m2.html">' + PEIcon('book') + ' 모듈2 · 자녀와 대화하는 법 →</a>' +
-      '<a class="btn btn-ghost mt8" href="../index.html">홈으로</a></div>';
+        ? '다르게 답한 곳부터 이야기해 보세요.'
+        : '지금처럼 이야기를 들어 주세요.') + '</p>' +
+      '<a class="btn btn-coral mt16" href="../course/m2.html">' + PEIcon('book') + ' 2단원 경청 · 캐묻지 않고 듣기</a>' +
+      '<a class="btn btn-ghost mt8" href="../index.html">처음으로</a></div>';
 
     app.innerHTML = html;
     window.scrollTo(0, 0);
@@ -300,12 +327,14 @@
     }
   }
 
+  /* 주소에 학교급이 있으면 그것을, 없으면 앞 화면에서 고른 것을 쓴다 */
   var urlLevel = new URLSearchParams(location.search).get('level');
-  if (urlLevel === 'elem' || urlLevel === 'mid') {
+  if (['elem', 'mid', 'high'].indexOf(urlLevel) >= 0) PE.setLevel(urlLevel); else urlLevel = PE.level();
+  if (urlLevel) {
     setLevel(urlLevel);
   } else {
     document.querySelectorAll('.level-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () { setLevel(btn.dataset.level); });
+      btn.addEventListener('click', function () { PE.setLevel(btn.dataset.level); setLevel(btn.dataset.level); });
     });
   }
 })();

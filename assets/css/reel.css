@@ -87,12 +87,3 @@
   #blogList .blog-card-v2 .bc-title { word-break: keep-all; text-wrap: balance; line-height: 1.45; }
   #blogList .bc-summary { display: none; }
 }
-
-/* 지금 사이트의 공통 모양에 없는 것만 보탠다 */
-.reel, .qa { --coral-deep: #BF3F28; }
-.qa > summary { display: flex; align-items: center; }
-.qa-head:focus { outline: none; }
-.blog-body .blog-img img { width: 100%; max-width: none; box-shadow: none; aspect-ratio: 4 / 3; object-fit: cover; object-position: center top; border-radius: 20px; display: block; }
-.page-sub, .qa-in { word-break: keep-all; overflow-wrap: anywhere; }
-#blogList .bc-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-#blogList .bc-date { display: none; }

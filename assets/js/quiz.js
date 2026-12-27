@@ -28,7 +28,7 @@
 
     html += '<div class="mt16"><button type="button" class="btn btn-primary" id="scSubmit" disabled>' +
             (opts.submitText || '결과 보기') + '</button>' +
-            '<p class="small tc mt8" id="scRemain">' + opts.items.length + '개 문항에 모두 답해주세요</p></div>';
+            '<p class="small tc mt8" id="scRemain">' + opts.items.length + '개 문항에 모두 답해 주세요</p></div>';
     mount.innerHTML = html;
 
     var submitBtn = mount.querySelector('#scSubmit');
@@ -65,19 +65,27 @@
      } */
   function ModuleQuiz(opts) {
     var mount = document.querySelector(opts.mount);
+    /* pick: 문항 묶음에서 몇 개를 낼지. 열 때마다 다른 문항이 나오고 보기 순서도 섞인다. */
+    function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    var pool = opts.pick ? shuffle(opts.questions).slice(0, opts.pick) : opts.questions.slice();
+    opts = { mount: opts.mount, onComplete: opts.onComplete, questions: pool.map(function (it) {
+      var idx = shuffle(it.options.map(function (_, i) { return i; }));
+      return { q: it.q, scene: it.scene, explain: it.explain, options: idx.map(function (i) { return it.options[i]; }), answer: idx.indexOf(it.answer) };
+    }) };
     var solved = new Array(opts.questions.length).fill(false);
     var completed = false;
 
     var ic = window.PEIcon || function () { return ''; };
-    var html = '<div class="quiz-title">' + ic('pencil') + ' 확인 문항 (' + opts.questions.length + '개)</div>';
+    var html = '<div class="quiz-title">' + ic('pencil') + ' 확인 문항 (' + opts.questions.length + '개)</div><p class="small" style="margin:-4px 0 12px;">모두 맞히면 단원이 끝납니다. 틀려도 다시 고를 수 있습니다.</p>';
     html += opts.questions.map(function (item, qi) {
       var optsHtml = item.options.map(function (op, oi) {
         return '<button type="button" class="quiz-opt" data-q="' + qi + '" data-o="' + oi + '">' +
                String.fromCharCode(9312 + oi) + ' ' + op + '</button>';
       }).join('');
       return '<div class="quiz-q-block" data-block="' + qi + '" style="margin-bottom:20px;">' +
+             (item.scene ? '<div class="quiz-scene">' + item.scene + '</div>' : '') +
              '<div class="quiz-q">Q' + (qi + 1) + '. ' + item.q + '</div>' + optsHtml +
-             '<div class="quiz-feedback" data-fb="' + qi + '"></div></div>';
+             '<div class="quiz-feedback" role="status" data-fb="' + qi + '"></div></div>';
     }).join('');
     mount.innerHTML = html;
 
@@ -94,17 +102,18 @@
         solved[qi] = true;
         blockBtns.forEach(function (b) {
           b.classList.remove('wrong');
-          if (Number(b.dataset.o) === oi) b.classList.add('correct');
+          if (Number(b.dataset.o) === oi) { b.classList.add('correct'); if (window.PEMotion) PEMotion.play(b, 'press'); }
         });
-        fb.className = 'quiz-feedback good show';
-        fb.innerHTML = (window.PEIcon ? window.PEIcon('check') : '') + ' 맞았어요! ' + (item.explain || '');
+        fb.className = 'quiz-feedback good show mv-rise';
+        fb.innerHTML = (window.PEIcon ? window.PEIcon('check') : '') + ' 맞았습니다. ' + (item.explain || '');
         if (!completed && solved.every(Boolean)) {
           completed = true;
           opts.onComplete();
         }
       } else {
         btn.classList.add('wrong');
-        fb.className = 'quiz-feedback bad show';
+        if (window.PEMotion) PEMotion.play(btn, 'shake');
+        fb.className = 'quiz-feedback bad show mv-rise';
         fb.textContent = '다시 한번 생각해 보세요. ' + (item.explain || '');
       }
     });

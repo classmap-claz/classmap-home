@@ -6,7 +6,7 @@
 
   function ready() {
     if (typeof HomeDB !== 'undefined' &&
-        (HomeDB.hasSchool() || HomeDB.getAffiliations().length > 0)) {
+        HomeDB.hasSchool()) {
       HomeDB.logBlogView(slug);
     }
   }

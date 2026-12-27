@@ -7,11 +7,10 @@
   'use strict';
 
   var NAV_ITEMS = [
-    { label: '홈', href: 'index.html' },
-    { label: '블로그', href: 'blog/index.html' },
-    { label: '진단', href: 'check/mind.html' },
-    { label: '예방교육', href: 'course/index.html' },
-    { label: '대응 가이드', href: 'guide/index.html' }
+    { label: '배우기', href: 'course/index.html', dir: 'course/' },
+    { label: '살펴보기', href: 'check/index.html', dir: 'check/' },
+    { label: '급할 때', href: 'guide/index.html', dir: 'guide/' },
+    { label: '읽을거리', href: 'blog/index.html', dir: 'blog/' }
   ];
 
   function renderNav(depth) {
@@ -23,7 +22,7 @@
 
     var linksHtml = NAV_ITEMS.map(function (item) {
       var href = prefix + item.href;
-      var isActive = currentPath.indexOf(item.href.replace('index.html', '')) > -1;
+      var isActive = item.dir ? currentPath.indexOf('/' + item.dir) > -1 : /(\/|\/index\.html)$/.test(currentPath) && !/\/(check|course|guide|blog|school)\//.test(currentPath);
       return '<a href="' + href + '" class="nav-link' + (isActive ? ' active' : '') + '">' + item.label + '</a>';
     }).join('');
 
@@ -58,6 +57,23 @@
     }
 
     if (window.PE) PE.renderSchoolChip();
+    a11y();
+  }
+
+  /* 고른 단추를 색뿐 아니라 화면 읽기 프로그램에도 알린다 */
+  var TOGGLES = '.level-tab, .tag-pill, .unit-level button, .pick-tabs button, .scale-btn, .today-box .today-opt';
+  function a11y() {
+    var w = document.querySelector('.wrap'); if (w && !document.querySelector('main')) w.setAttribute('role', 'main');
+    function sync() {
+      Array.prototype.forEach.call(document.querySelectorAll(TOGGLES), function (b) {
+        var v = String(b.classList.contains('on') || b.classList.contains('active'));
+        if (b.getAttribute('aria-pressed') !== v) b.setAttribute('aria-pressed', v);
+      });
+      var t = document.getElementById('navToggle'), l = document.getElementById('navLinks');
+      if (t && l) t.setAttribute('aria-expanded', String(l.classList.contains('open')));
+    }
+    sync();
+    new MutationObserver(sync).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
   }
 
   function renderFooter(depth) {
@@ -67,10 +83,39 @@
 
     mount.innerHTML =
       '<footer class="site-footer">' +
-        '<div class="f-brand">CLAZ | ClassMap</div>' +
-        '문의: <a href="mailto:classmap@claz.kr">classmap@claz.kr</a>' +
+        '<div class="f-brand">CLAZ | ClassMap HOME</div>' +
+        '<div class="f-links"><a href="' + prefix + 'about.html">만든 사람과 근거</a> · ' +
+        '<a href="' + prefix + 'privacy.html">개인정보 처리방침</a> · ' +
+        '<a href="' + prefix + 'school/index.html">학교용</a></div>' +
+        '문의: <a href="mailto:classmap@claz.kr">classmap@claz.kr</a><br>그림은 AI로 제작했습니다.' +
       '</footer>';
   }
+
+  /* 완료했을 때 색종이. 휴대폰에서 '동작 줄이기'를 켠 사람에게는 보이지 않는다 */
+  window.PEMotion = {
+    calm: function () { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; },
+    confetti: function (n) {
+      if (this.calm()) return;
+      var box = document.createElement('div'); box.className = 'confetti'; box.setAttribute('aria-hidden', 'true');
+      var c = ['#D9533B', '#2B4C8C', '#E8A13C', '#34A87C', '#F4B8A8'];
+      for (var i = 0; i < n; i++) {
+        var s = document.createElement('i');
+        s.style.cssText = 'left:' + (Math.random() * 100) + '%;background:' + c[i % 5] + ';animation-delay:' + (Math.random() * 0.3) + 's;animation-duration:' + (1.2 + Math.random() * 0.8) + 's;--x:' + (Math.random() * 120 - 60) + 'px';
+        box.appendChild(s);
+      }
+      document.body.appendChild(box); setTimeout(function () { box.remove(); }, 2600);
+    },
+    /* 누른 순간의 반응. 한 번 움직이고 클래스를 떼어, 화면을 오가도 다시 움직이지 않는다 */
+    play: function (el, name) {
+      el.classList.remove('mv-' + name); void el.offsetWidth; el.classList.add('mv-' + name);
+    }
+  };
+
+  document.addEventListener('animationend', function (e) { if (!e.pseudoElement) e.target.classList.remove('mv-' + e.animationName); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.today-box .today-opt, .scale-btn');
+    if (b) PEMotion.play(b, 'press');
+  });
 
   window.HomeNav = { render: renderNav, renderFooter: renderFooter };
 })();
