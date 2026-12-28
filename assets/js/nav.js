@@ -14,7 +14,7 @@
   ];
 
   function renderNav(depth) {
-    var prefix = depth === 1 ? '../' : '';
+    var prefix = depth === 1 ? '../' : depth === -1 ? '/' : '';   /* -1: 404처럼 어느 주소에서나 뜨는 화면 */
     var mount = document.getElementById('site-nav');
     if (!mount) return;
 
@@ -77,7 +77,7 @@
   }
 
   function renderFooter(depth) {
-    var prefix = depth === 1 ? '../' : '';
+    var prefix = depth === 1 ? '../' : depth === -1 ? '/' : '';   /* -1: 404처럼 어느 주소에서나 뜨는 화면 */
     var mount = document.getElementById('site-footer');
     if (!mount) return;
 

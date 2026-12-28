@@ -33,10 +33,10 @@
 .reel-bar i { flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.75); box-shadow: 0 0 2px rgba(40,25,5,.35); }
 .reel-bar i.on { background: var(--navy); }
 .reel-nav { display: flex; gap: 10px; padding: 0 18px 18px; }
-.reel-nav button { font: inherit; border: 0; cursor: pointer; min-height: 54px; border-radius: 16px; font-weight: 800; }
+.reel-nav button { font: inherit; border: 0; cursor: pointer; min-height: 54px; border-radius: 999px; font-weight: 700; }
 .reel-prev { flex: 0 0 54px; background: #EFE7DA; color: var(--navy-deep); font-size: 1.3rem !important; }
 .reel-prev:disabled { display: none; }
-.reel-next { flex: 1; background: var(--navy); color: #fff; font-size: 1.1rem !important; }
+.reel-next { flex: 1; background: var(--navy-deep); color: #fff; font-size: 1rem !important; }
 .reel-nav button:focus-visible, .rs-tel a:focus-visible { outline: 3px solid var(--coral-deep); outline-offset: 2px; }
 
 @media (max-height: 700px) { .rs-pic { height: 40svh; min-height: 0; } .rs-x .rs-pic, .rs-l .rs-pic, .rs-d .rs-pic { height: 30svh; } .rs-big { font-size: 1.55rem; } }

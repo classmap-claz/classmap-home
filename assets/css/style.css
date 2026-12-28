@@ -1220,3 +1220,12 @@ details.basis.tc > summary { text-align: center; justify-content: center; margin
 .say.l::before { left: 26px; } .say.r::before { right: 34px; }
 @media (min-width: 720px) { .say { max-width: 97%; padding: 8px 11px; font-size: .84rem; bottom: -34px; } .say.l { left: 6px; } .say.r { right: 6px; } .cut-pic:has(.say) { margin-bottom: 42px; } }
 .say.m { left: 50%; transform: translateX(-50%); } .say.m::before { left: calc(50% - 9px); }
+
+/* ===== 2026-12-28 전체 점검: 단추 높이, 꼬리말 간격, 빈 줄을 화면마다 같게 ===== */
+.btn { line-height: 1.5; }
+.step .art[src] { aspect-ratio: 4 / 3; -webkit-mask-image: none; mask-image: none; }
+.wrap:has(~ #site-footer) { padding-bottom: 8px; }
+body > #site-footer { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+.band-desc:empty { display: none; }
+.card > [role="alert"]:empty { min-height: 0 !important; margin: 0; }
+.section-label { color: var(--navy-deep); }

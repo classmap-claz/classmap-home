@@ -28,12 +28,8 @@
 <!--/seo-->
 <title>학교 등록 신청 | ClassMap HOME</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261228e">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261228f">
 <style>
-  .reg-hero { text-align: center; padding: 36px 0 24px; }
-  .reg-hero h1 { font-size: 1.5rem; font-weight: 800; color: var(--navy-deep); margin-bottom: 8px; }
-  .reg-hero p { font-size: 0.95rem; color: var(--muted); line-height: 1.6; }
-
   .benefit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0 24px; }
   .benefit { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 14px; text-align: center; }
   .benefit .bi { font-size: 1.6rem; margin-bottom: 4px; }
@@ -53,16 +49,7 @@
 
   .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-  .btn-reg {
-    width: 100%; padding: 14px; border: none; border-radius: 12px;
-    background: var(--navy-deep); color: #fff; font-size: 1rem; font-weight: 700;
-    font-family: var(--font-kr); cursor: pointer; transition: transform .15s, box-shadow .15s;
-    margin-top: 8px;
-  }
-  .btn-reg:hover { box-shadow: 0 6px 18px rgba(242,107,84,.3); transform: translateY(-1px); }
-  .btn-reg:disabled { background: var(--muted); cursor: default; transform: none; box-shadow: none; }
-
-  .msg { text-align: center; font-size: 0.85rem; min-height: 24px; margin-top: 8px; }
+  .msg { text-align: center; font-size: 0.85rem; margin-top: 8px; }
   .msg.err { color: var(--risk); }
   .msg.ok { color: var(--ok); }
   .agree-box { background: #F6F8FB; border-radius: 12px; padding: 14px 16px; margin: 4px 0 16px; font-size: .85rem; line-height: 1.6; word-break: keep-all; }
@@ -110,10 +97,8 @@
 
 <div class="wrap mv">
   <div id="formStep">
-    <div class="reg-hero">
-      <h1>학교 등록 신청</h1>
-      <p>확인한 뒤 학교 코드와 관리 비밀번호를 이메일로 보내 드립니다.</p>
-    </div>
+    <h1 class="page-title">학교 등록 신청</h1>
+    <p class="page-sub">확인한 뒤 학교 코드와 관리 비밀번호를 이메일로 보내 드립니다.</p>
     <div class="card">
       <div class="field">
         <label for="schoolName">학교 이름</label>
@@ -154,7 +139,7 @@
         </ul>
         <label class="agree-row"><input type="checkbox" id="agree"> <span>위 내용을 읽었고, 개인정보 수집과 국외 보관에 동의합니다.</span></label>
       </div>
-      <button class="btn-reg" id="btnSubmit">등록 신청하기</button>
+      <button class="btn btn-primary" id="btnSubmit">등록 신청하기</button>
       <p class="msg" id="regMsg" role="alert"></p>
     </div>
   </div>
@@ -172,10 +157,10 @@
   <div id="site-footer"></div>
 </div>
 
-<script src="../assets/js/icons.js?v=20261228e"></script>
+<script src="../assets/js/icons.js?v=20261228f"></script>
 <script src="../assets/js/firebase-config.js"></script>
-<script src="../assets/js/firebase.js?v=20261228e"></script>
-<script src="../assets/js/nav.js?v=20261228e"></script>
+<script src="../assets/js/firebase.js?v=20261228f"></script>
+<script src="../assets/js/nav.js?v=20261228f"></script>
 <script>
 (function () {
   'use strict';
