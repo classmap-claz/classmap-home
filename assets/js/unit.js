@@ -57,13 +57,12 @@ window.UnitPage = (function () {
       var st = steps[cur], items;
       st.classList.remove('enter', 'back'); void st.offsetWidth;
       /* 조각이 많아도 마지막 것이 0.7초 안에 나오기 시작하도록 간격을 줄인다 */
-      items = st.querySelectorAll('.module-body > *:not(ul):not(ol), .module-body li, .scene-card, .art, .today-box > *');
+      items = st.querySelectorAll('.module-body > *:not(ul):not(ol), .module-body li, .cut, .heart, .art, .today-box > *');
       Array.prototype.forEach.call(items, function (el, k) { el.style.setProperty('--d', (k * Math.min(0.14, 0.7 / items.length)).toFixed(2) + 's'); });
       st.classList.add('enter'); if (back) st.classList.add('back');
       clearTimeout(entering); entering = setTimeout(function () { st.classList.remove('enter', 'back'); }, 1200);
       $('#stepCount').textContent = (cur + 1) + ' / ' + steps.length;
       $('#stepBar').style.width = ((cur + 1) / steps.length * 100) + '%';
-      $('#unitArt').classList.toggle('hidden', cur !== 0);
       document.body.classList.toggle('unit-in', cur !== 0);
       $('#stepNext').classList.toggle('hidden', cur === steps.length - 1);
       $('#stepPrev').classList.toggle('hidden', cur === 0);

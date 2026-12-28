@@ -1057,10 +1057,10 @@ html, body { overflow-x: clip; }
   .tk:before { content: ""; position: absolute; left: 18px; top: 50%; width: 30px; height: 8px; margin-top: -4px; opacity: 0; background: radial-gradient(circle 4px, currentColor 96%, transparent) 0 0 / 11px 8px repeat-x; animation: dots .5s linear backwards; }
 
   /* 단원 장면: --d와 .enter는 unit.js가 주고, 다 나타나면 .enter를 뗀다 */
-  .enter .module-body > *, .enter .module-body li, .enter .scene-card, .enter .today-box > *, .enter .art, .enter[data-common] > * { animation: fromR var(--t) ease var(--d, 0s) backwards; }
+  .enter .module-body > *, .enter .module-body li, .enter .cut, .enter .heart, .enter .today-box > *, .enter .art, .enter[data-common] > * { animation: fromR var(--t) ease var(--d, 0s) backwards; }
   .enter .module-body > ul, .enter .module-body > ol { animation: none; }
   .enter .say-card { animation-name: pop; } .enter .say-card.good { transform-origin: 100% 100%; } .enter .say-card.bad { transform-origin: 0 100%; }
-  .enter.back .module-body > *, .enter.back .module-body li, .enter.back .scene-card, .enter.back .today-box > *, .enter.back .art, .enter.back[data-common] > * { animation-name: fromL; animation-delay: 0s; }
+  .enter.back .module-body > *, .enter.back .module-body li, .enter.back .cut, .enter.back .heart, .enter.back .today-box > *, .enter.back .art, .enter.back[data-common] > * { animation-name: fromL; animation-delay: 0s; }
   .enter.back .module-body > ul, .enter.back .module-body > ol { animation: none; }
 
   /* 반응과 마침 */
@@ -1202,3 +1202,10 @@ details.basis[open] summary:after { content: none; }
 .pick-tabs { gap: 10px; }
 
 details.basis.tc > summary { text-align: center; justify-content: center; margin-left: auto; margin-right: auto; }
+
+/* 첫 장면 세 컷 (2026-12-28) */
+.cuts { display: grid; gap: 18px; margin: 4px 0 18px; }
+.cut { margin: 0; }
+.cut img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 14px; background: #F1E6D3; }
+.cut figcaption { margin-top: 8px; font-size: 1.02rem; line-height: 1.65; color: var(--ink, #2B2B2B); word-break: keep-all; text-wrap: pretty; }
+@media (min-width: 720px) { .cuts { grid-template-columns: repeat(3, 1fr); gap: 16px; } .cut img { aspect-ratio: 4 / 3; } }
