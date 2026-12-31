@@ -13,6 +13,15 @@ window.UnitPage = (function () {
     var level = PE.level() || 'elem';
     var finished = PE.isDone(id);
 
+    /* 고른 보호자에 맞춰 첫 장면의 그림과 부르는 말을 바꾼다 */
+    all('.cuts[data-alt]').forEach(function (el) {
+      var w = el.getAttribute('data-alt');
+      if (w !== PE.who()) return;
+      el.querySelectorAll('img').forEach(function (i) { i.src = i.getAttribute('src').replace(/_(\d)\.webp/, '_' + w + '_$1.webp'); });
+      var tail = el.getAttribute('data-tail').split(' ');
+      el.querySelectorAll('.say').forEach(function (p) { p.style.setProperty('--x', tail[0]); p.classList.remove('tl', 'tr'); p.classList.add(tail[1]); p.innerHTML = p.innerHTML.replace(/(엄마|아빠),/, w === 'dad' ? '아빠,' : '엄마,'); });
+    });
+
     function showLevel(lv) {
       level = lv;
       all('[data-level]').forEach(function (el) { var d = el.getAttribute('data-level'); el.classList.toggle('hidden', d !== lv && d !== 'both'); });

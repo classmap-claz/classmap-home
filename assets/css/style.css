@@ -710,7 +710,7 @@ body { padding-top: 57px; }
 
 /* ---------- 폼 ---------- */
 .field { margin-bottom: 14px; }
-.field label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--navy-deep); margin-bottom: 6px; }
+.field label, .field-label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--navy-deep); margin-bottom: 6px; }
 .field input[type="text"], .field input[type="password"], .field input[type="number"], .field select {
   width: 100%; padding: 14px 16px; min-height: 50px;
   border: 1.5px solid var(--line); border-radius: 12px;
@@ -976,9 +976,9 @@ body { background: var(--paper); }
 .say-card .lb { opacity: 1; margin-bottom: 4px; }
 .say-card.bad .lb { color: #A33A26; }
 .say-card.good .lb { color: #FFD9A8; }
-.say-card:after { content: ""; position: absolute; bottom: -7px; width: 16px; height: 16px; background: inherit; }
-.say-card.bad:after { left: 24px; clip-path: polygon(0 0, 100% 0, 0 100%); }
-.say-card.good:after { right: 24px; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.say-card:after { content: ""; position: absolute; bottom: -13px; width: 24px; height: 15px; background: inherit; }
+.say-card.bad:after { left: 22px; clip-path: path("M5 0L24 0C17 3 8 7 1 14C3 9 5 5 5 0Z"); }
+.say-card.good:after { right: 22px; clip-path: path("M19 0L0 0C7 3 16 7 23 14C21 9 19 5 19 0Z"); }
 /* 단원 목록, 살펴보기, 급할 때 */
 .unit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
 .unit-card { position: relative; display: block; text-decoration: none; color: var(--navy-deep); }
@@ -1211,15 +1211,15 @@ details.basis.tc > summary { text-align: center; justify-content: center; margin
 @media (min-width: 720px) { .cuts { grid-template-columns: repeat(3, 1fr); gap: 16px; } .cut img { aspect-ratio: 4 / 3; } }
 /* 컷 말풍선: 그림 아래쪽 모서리에 걸쳐 얼굴을 가리지 않게 한다. 색은 첫 화면과 같다 (자녀 남색, 어른 흰색) */
 .cut-pic { position: relative; }
-.cut-pic:has(.say) { margin-bottom: 20px; }
-.say { position: absolute; width: max-content; bottom: -14px; margin: 0; max-width: 84%; padding: 9px 14px; border-radius: 18px; font-size: .97rem; font-weight: 700; line-height: 1.45; word-break: keep-all; box-shadow: 0 3px 10px rgba(60,40,20,.16); }
-.say.l { left: 10px; } .say.r { right: 10px; }
-.say.c { background: #2B4A8B; color: #fff; } .say.p { background: #fff; color: var(--navy-deep); }
-.say::before { content: ""; position: absolute; top: -8px; border: 9px solid transparent; border-top: 0; border-bottom-color: #2B4A8B; }
-.say.p::before { border-bottom-color: #fff; }
-.say.l::before { left: 26px; } .say.r::before { right: 34px; }
-@media (min-width: 720px) { .say { max-width: 97%; padding: 8px 11px; font-size: .84rem; bottom: -34px; } .say.l { left: 6px; } .say.r { right: 6px; } .cut-pic:has(.say) { margin-bottom: 42px; } }
-.say.m { left: 50%; transform: translateX(-50%); } .say.m::before { left: calc(50% - 9px); }
+.cut-pic img { position: relative; }
+.say { --b: #2B4A8B; position: relative; display: flex; margin: -18px 10px 0; filter: drop-shadow(0 3px 6px rgba(60,40,20,.2)); }
+.say span { max-width: 88%; padding: 10px 16px; border-radius: 20px; background: var(--b); font-size: .97rem; font-weight: 700; line-height: 1.45; word-break: keep-all; }
+.say.c { color: #fff; } .say.p { --b: #fff; color: var(--navy-deep); }
+.say.r { justify-content: flex-end; } .say.m { justify-content: center; }
+/* 꼬리: 몸통에서 휘어 올라가 말하는 사람 쪽을 가리킨다. --x는 그림에서 꼬리 끝의 가로 자리(cuts.py TAIL) */
+.say::before { content: ""; position: absolute; top: -23px; left: calc(var(--x) - 3px); width: 36px; height: 26px; background: var(--b); clip-path: path("M2 1C3 11 8 18 12 26L36 26C26 22 12 14 2 1Z"); }
+.say.tr::before { left: calc(var(--x) - 33px); transform: scaleX(-1); }
+@media (min-width: 720px) { .say { margin: -18px 6px 0; } .say span { max-width: 100%; padding: 8px 12px; font-size: .84rem; } .say::before { left: calc((var(--x) - 50%) * 1.5 + 50% - 3px); } .say.tr::before { left: calc((var(--x) - 50%) * 1.5 + 50% - 33px); } }
 
 /* ===== 2026-12-28 전체 점검: 단추 높이, 꼬리말 간격, 빈 줄을 화면마다 같게 ===== */
 .btn { line-height: 1.5; }
@@ -1229,3 +1229,5 @@ body > #site-footer { max-width: 720px; margin: 0 auto; padding: 0 20px; }
 .band-desc:empty { display: none; }
 .card > [role="alert"]:empty { min-height: 0 !important; margin: 0; }
 .section-label { color: var(--navy-deep); }
+
+#whoPick { margin: 0; }

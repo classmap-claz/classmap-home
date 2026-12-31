@@ -55,6 +55,9 @@
       return '';
     },
     setLevel: function (v) { if (v === 'elem' || v === 'mid' || v === 'high') localStorage.setItem('pe_level', v); },
+    /* 보는 분: 'mom' / 'dad' / 'other'. 고르지 않아도 된다. 이 기기에만 두고 어디에도 보내지 않는다 */
+    who: function () { return localStorage.getItem('pe_who') || ''; },
+    setWho: function (v) { if (v) localStorage.setItem('pe_who', v); else localStorage.removeItem('pe_who'); },
     levelLabel: function (v) { v = v || PE.level(); return v === 'elem' ? '초등학교' : v === 'mid' ? '중학교' : v === 'high' ? '고등학교' : ''; },
 
     school:     function () { return sessionStorage.getItem('pe_school') || ''; },
@@ -76,7 +79,7 @@
     },
     leave: function () {
       ['pe_school', 'pe_schoolName', 'pe_grade', 'pe_class'].forEach(function (k) { sessionStorage.removeItem(k); });
-      localStorage.removeItem('pe_last');
+      localStorage.removeItem('pe_last'); localStorage.removeItem('pe_who');
     },
     /* 새 학기에 처음부터 다시 배우기: 이 기기의 진행 표시만 지운다. 학교에 이미 전달된 숫자는 그대로다 */
     resetCourse: function () {

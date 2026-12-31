@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!--seo-->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-c/x24fZTprZK0Gfy5RVwq+K+1Kkfc8nUph1CReAj68A=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app https://*.firebaseio.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://claz.kr https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseio.com wss://*.firebaseio.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-jVy9ElTWJrFOQk3WXWerfJvISU2l05zxMxRTfd8EzeE=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app https://*.firebaseio.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://claz.kr https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseio.com wss://*.firebaseio.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="description" content="관심, 경청, 관계, 디지털, 절차, 대처 여섯 단원으로 학교폭력 신호 알아차리기부터 신고 절차까지 학교급별로 배웁니다. 가입하지 않고 시작합니다.">
 <link rel="canonical" href="https://home.classmapcare.kr/course/">
 <meta property="og:locale" content="ko_KR">
@@ -28,7 +28,7 @@
 <!--/seo-->
 <title>학부모 학교폭력 예방교육 여섯 단원 | ClassMap HOME</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261228g">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261228i">
 <style>
   .entry-section { max-width: 480px; margin: 0 auto; }
   .entry-logo { text-align: center; margin-bottom: 6px; }
@@ -84,6 +84,11 @@
           </select>
           <p class="hint">반을 고르면 학교에 반별 참여 인원으로 전달됩니다.</p>
         </div>
+        <div class="field" role="group" aria-labelledby="whoLabel">
+          <span class="field-label" id="whoLabel">보시는 분 <span style="font-weight:400;color:var(--muted);">(선택)</span></span>
+          <div class="unit-level" id="whoPick"><button type="button" data-who="mom" aria-pressed="false">어머님</button><button type="button" data-who="dad" aria-pressed="false">아버님</button><button type="button" data-who="other" aria-pressed="false">다른 보호자</button></div>
+          <p class="hint">고르신 분에 맞춰 일부 그림과 대화가 바뀝니다. 누구를 고르셨는지는 학교에 전달되지 않습니다.</p>
+        </div>
         <button class="btn btn-coral" id="btnStart" disabled>시작하기</button>
       </div>
       <p class="one-line tc">이름과 전화번호를 받지 않습니다.</p>
@@ -127,11 +132,11 @@
   <div id="site-footer"></div>
 </div>
 
-<script src="../assets/js/icons.js?v=20261228g"></script>
+<script src="../assets/js/icons.js?v=20261228i"></script>
 <script src="../assets/js/firebase-config.js"></script>
-<script src="../assets/js/firebase.js?v=20261228g"></script>
-<script src="../assets/js/progress.js?v=20261228g"></script>
-<script src="../assets/js/nav.js?v=20261228g"></script>
+<script src="../assets/js/firebase.js?v=20261228i"></script>
+<script src="../assets/js/progress.js?v=20261228i"></script>
+<script src="../assets/js/nav.js?v=20261228i"></script>
 <script>
 (function () {
   'use strict';
@@ -210,8 +215,18 @@
     $('btnStart').disabled = !this.value;
   });
 
+  /* 다시 누르면 고르지 않은 것으로 돌아간다 */
+  var who = '';
+  document.querySelectorAll('#whoPick button').forEach(function (b, i, bs) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-who'); who = who === v ? '' : v;
+      bs.forEach(function (x) { var on = x.getAttribute('data-who') === who; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+    });
+  });
+
   $('btnStart').addEventListener('click', function () {
     if (!verified || !$('gradeSel').value) return;
+    PE.setWho(who);
     PE.start(verified.code, verified.name, $('gradeSel').value, $('classSel').value);
     PE.setLevel({ '초': 'elem', '중': 'mid', '고': 'high' }[$('gradeSel').value.charAt(0)] || 'elem');
     /* 익명 진입 이벤트 (개인 식별 정보 없음, 학교 코드가 없으면 집계 제외) */
@@ -234,9 +249,9 @@
 
     function paintLevel() {
       var lv = PE.level() || 'elem';
-      document.querySelectorAll('.unit-level button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-set-level') === lv); });
+      document.querySelectorAll('#tocSection .unit-level button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-set-level') === lv); });
     }
-    document.querySelectorAll('.unit-level button').forEach(function (b) {
+    document.querySelectorAll('#tocSection .unit-level button').forEach(function (b) {
       b.addEventListener('click', function () { PE.setLevel(b.getAttribute('data-set-level')); paintLevel(); paintUnits(); });
     });
     paintLevel();
