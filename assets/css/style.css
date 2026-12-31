@@ -1209,17 +1209,14 @@ details.basis.tc > summary { text-align: center; justify-content: center; margin
 .cut img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 14px; background: #F1E6D3; }
 .cut figcaption { margin-top: 8px; font-size: 1.02rem; line-height: 1.65; color: var(--ink, #2B2B2B); word-break: keep-all; text-wrap: pretty; }
 @media (min-width: 720px) { .cuts { grid-template-columns: repeat(3, 1fr); gap: 16px; } .cut img { aspect-ratio: 4 / 3; } }
-/* 컷 말풍선: 그림 아래쪽 모서리에 걸쳐 얼굴을 가리지 않게 한다. 색은 첫 화면과 같다 (자녀 남색, 어른 흰색) */
+/* 컷 말풍선: 그림 안에 만화처럼 넣는다. 자리와 꼬리는 cuts.py POS, 도형은 unit.js drawSay */
 .cut-pic { position: relative; }
-.cut-pic img { position: relative; }
-.say { --b: #2B4A8B; position: relative; display: flex; margin: -18px 10px 0; filter: drop-shadow(0 3px 6px rgba(60,40,20,.2)); }
-.say span { max-width: 88%; padding: 10px 16px; border-radius: 20px; background: var(--b); font-size: .97rem; font-weight: 700; line-height: 1.45; word-break: keep-all; }
-.say.c { color: #fff; } .say.p { --b: #fff; color: var(--navy-deep); }
-.say.r { justify-content: flex-end; } .say.m { justify-content: center; }
-/* 꼬리: 몸통에서 휘어 올라가 말하는 사람 쪽을 가리킨다. --x는 그림에서 꼬리 끝의 가로 자리(cuts.py TAIL) */
-.say::before { content: ""; position: absolute; top: -23px; left: calc(var(--x) - 3px); width: 36px; height: 26px; background: var(--b); clip-path: path("M2 1C3 11 8 18 12 26L36 26C26 22 12 14 2 1Z"); }
-.say.tr::before { left: calc(var(--x) - 33px); transform: scaleX(-1); }
-@media (min-width: 720px) { .say { margin: -18px 6px 0; } .say span { max-width: 100%; padding: 8px 12px; font-size: .84rem; } .say::before { left: calc((var(--x) - 50%) * 1.5 + 50% - 3px); } .say.tr::before { left: calc((var(--x) - 50%) * 1.5 + 50% - 33px); } }
+.say { position: absolute; margin: 0; color: #2B2420; font-size: clamp(13px, 3.6vw, 15px); font-weight: 600; line-height: 1.35; white-space: nowrap; word-break: keep-all; }
+.say span { position: relative; display: block; padding: 8px 12px; border: 1.5px solid #4A3B2F; border-radius: 16px; background: #FFFDF7; }
+.say.drawn span { border-color: transparent; background: none; }
+.say svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+.say path { fill: #FFFDF7; stroke: #4A3B2F; stroke-width: 1.5; stroke-linejoin: round; }
+@media (min-width: 720px) { .say { font-size: 13px; } .say br.m { display: none; } }
 
 /* ===== 2026-12-28 전체 점검: 단추 높이, 꼬리말 간격, 빈 줄을 화면마다 같게 ===== */
 .btn { line-height: 1.5; }
@@ -1231,3 +1228,12 @@ body > #site-footer { max-width: 720px; margin: 0 auto; padding: 0 20px; }
 .section-label { color: var(--navy-deep); }
 
 #whoPick { margin: 0; }
+
+/* 형광펜 (hi.py). 화면에 들어올 때 한 번 그어진다 */
+mark { color: inherit; font-weight: 700; padding: 0 2px; margin: 0 -2px; background: linear-gradient(#FFD9A8, #FFD9A8) 0 88% / 100% 46% no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+@media (prefers-reduced-motion: no-preference) { .enter mark { animation: hiDraw .7s .55s cubic-bezier(.3,.7,.3,1) both; } }
+@keyframes hiDraw { from { background-size: 0 46%; } to { background-size: 100% 46%; } }
+@media print { mark { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+/* 복사 막기 (nav.js). 전화번호, 메일, 입력칸은 그대로 */
+.no-copy { -webkit-user-select: none; user-select: none; } .no-copy img { -webkit-touch-callout: none; -webkit-user-drag: none; }
+.no-copy input, .no-copy textarea, .no-copy a[href^="tel:"], .no-copy a[href^="mailto:"] { -webkit-user-select: text; user-select: text; }

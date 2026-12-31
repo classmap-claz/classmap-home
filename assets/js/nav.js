@@ -78,6 +78,18 @@
 
   function renderFooter(depth) {
     var prefix = depth === 1 ? '../' : depth === -1 ? '/' : '';   /* -1: 404처럼 어느 주소에서나 뜨는 화면 */
+    /* 글과 그림을 긁거나 저장하지 못하게 한다. 학교가 써야 하는 자료와 처리방침은 그대로 둔다 */
+    if (!/\/school\/|privacy/.test(location.pathname)) {
+      document.body.classList.add('no-copy');
+      ['contextmenu', 'dragstart', 'copy', 'cut'].forEach(function (n) {
+        document.addEventListener(n, function (ev) {
+          var t = ev.target; t = t && t.nodeType === 3 ? t.parentElement : t;
+          if (t && t.closest && t.closest('input, textarea, select, a[href^="tel:"], a[href^="mailto:"]')) return;
+          if (n === 'contextmenu' && t && t.closest && t.closest('a')) return;
+          ev.preventDefault();
+        });
+      });
+    }
     var mount = document.getElementById('site-footer');
     if (!mount) return;
 
@@ -87,7 +99,7 @@
         '<div class="f-links"><a href="' + prefix + 'about.html">만든 사람과 근거</a> · ' +
         '<a href="' + prefix + 'privacy.html">개인정보 처리방침</a> · ' +
         '<a href="' + prefix + 'school/index.html">학교용</a></div>' +
-        '문의: <a href="mailto:classmap@claz.kr">classmap@claz.kr</a><br>그림은 AI로 제작했습니다.' +
+        '문의: <a href="mailto:classmap@claz.kr">classmap@claz.kr</a><br>그림은 AI로 제작했습니다.<br>글과 그림을 허락 없이 옮겨 쓰지 말아 주세요. © 주식회사 클래즈' +
       '</footer>';
   }
 

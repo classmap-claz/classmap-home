@@ -4,6 +4,38 @@ window.UnitPage = (function () {
   function $(s) { return document.querySelector(s); }
   function all(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
 
+  /* 그림 안 말풍선: 몸통과 꼬리를 한 도형으로 그린다. 자리는 그림 기준 %(cuts.py POS). 꼬리는 입에서 그림 폭의 5% 앞에서 멈춘다 */
+  function drawSay() {
+    function draw(p) {
+      var box = p.parentElement, W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
+      var d = p.getAttribute('data-pos').split(' '), w = p.offsetWidth, h = p.offsetHeight, full = H * 2;
+      var im = box.querySelector('img'), f = 50; box.querySelectorAll('.say').forEach(function (z) { f = +(z.getAttribute('data-pos').split(' ')[5] || f); });
+      if (im) im.style.objectPosition = f + '% 50%';
+      var X = function (v) { return (W - full) * f / 100 + full * v / 100; };   /* 컴퓨터에서는 그림 양옆이 잘린다 */
+      var gap = W * .04, x = Math.max(gap, Math.min(X(+d[0]), W - gap - w)), y = Math.max(H * .04, Math.min(H * d[1] / 100, H * .96 - h));
+      p.style.left = x / W * 100 + '%'; p.style.top = y / H * 100 + '%';
+      var mx = X(+d[2]) - x, my = H * d[3] / 100 - y, r = Math.min(16, h / 2 - 1), b = 7, side = d[4].split('-')[0], hint = d[4].split('-')[1];
+      if (side === 'bottom') my = Math.max(my, h + W * .08);
+      if (side === 'right') mx = Math.max(mx, w + W * .085);   /* 옆자리가 좁으면 짧은 꼬리만 */
+      var lr = side === 'right' || side === 'left', c;   /* c: 꼬리가 붙는 자리의 가운데 */
+      if (lr) { b = Math.min(b, h / 2 - r); c = Math.max(r + b, Math.min(my, h - r - b)); } else c = Math.max(r + b, Math.min(mx + (hint === 'right' ? -12 : hint === 'left' ? 12 : 0), w - r - b));
+      var bx = lr ? (side === 'right' ? w : 0) : c, by = lr ? c : (side === 'bottom' ? h : 0);
+      var L = Math.hypot(mx - bx, my - by), k = Math.max(.35, (L - W * .05) / L), tx = bx + (mx - bx) * k, ty = by + (my - by) * k;
+      var q = function (sx, sy, ex, ey) { var ux = (sx + ex) / 2, uy = (sy + ey) / 2; return 'Q' + (ux + (bx - ux) * .25) + ' ' + (uy + (by - uy) * .25) + ' ' + ex + ' ' + ey; };
+      var tail = function (ax, ay, zx, zy) { return 'L' + ax + ' ' + ay + q(ax, ay, tx, ty) + q(tx, ty, zx, zy); };
+      var a = 'A' + r + ' ' + r + ' 0 0 1 ';
+      var path = 'M' + r + ' 0' + (side === 'top' ? tail(c - b, 0, c + b, 0) : '') + 'H' + (w - r) + a + w + ' ' + r + (side === 'right' ? tail(w, c - b, w, c + b) : '') + 'V' + (h - r) + a + (w - r) + ' ' + h +
+        (side === 'bottom' ? tail(c + b, h, c - b, h) : '') + 'H' + r + a + '0 ' + (h - r) + (side === 'left' ? tail(0, c + b, 0, c - b) : '') + 'V' + r + a + r + ' 0Z';
+      var s = p.querySelector('svg');
+      if (!s) { p.insertAdjacentHTML('afterbegin', '<svg aria-hidden="true"><path/></svg>'); s = p.querySelector('svg'); p.classList.add('drawn'); }
+      s.firstChild.setAttribute('d', path);
+      p.setAttribute('data-tip', ((x + tx) / W * 100).toFixed(1) + ' ' + ((y + ty) / H * 100).toFixed(1));
+    }
+    function go() { all('.say').forEach(draw); }
+    if (window.ResizeObserver) { var ro = new ResizeObserver(go); all('.cut-pic, .say').forEach(function (e) { ro.observe(e); }); } else { window.addEventListener('resize', go); setInterval(go, 600); }
+    go();
+  }
+
   function init(cfg) {
     HomeNav.render(1);
     HomeNav.renderFooter(1);
@@ -18,9 +50,11 @@ window.UnitPage = (function () {
       var w = el.getAttribute('data-alt');
       if (w !== PE.who()) return;
       el.querySelectorAll('img').forEach(function (i) { i.src = i.getAttribute('src').replace(/_(\d)\.webp/, '_' + w + '_$1.webp'); });
-      var tail = el.getAttribute('data-tail').split(' ');
-      el.querySelectorAll('.say').forEach(function (p) { p.style.setProperty('--x', tail[0]); p.classList.remove('tl', 'tr'); p.classList.add(tail[1]); p.innerHTML = p.innerHTML.replace(/(엄마|아빠),/, w === 'dad' ? '아빠,' : '엄마,'); });
+      var pos = el.getAttribute('data-pos').split('/');
+      el.querySelectorAll('.say').forEach(function (p, n) { p.setAttribute('data-pos', pos[n]); p.innerHTML = p.innerHTML.replace(/(엄마|아빠),/, w === 'dad' ? '아빠,' : '엄마,'); });
     });
+
+    drawSay();
 
     function showLevel(lv) {
       level = lv;
