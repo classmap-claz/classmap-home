@@ -1237,3 +1237,7 @@ mark { color: inherit; font-weight: 700; padding: 0 2px; margin: 0 -2px; backgro
 /* 복사 막기 (nav.js). 전화번호, 메일, 입력칸은 그대로 */
 .no-copy { -webkit-user-select: none; user-select: none; } .no-copy img { -webkit-touch-callout: none; -webkit-user-drag: none; }
 .no-copy input, .no-copy textarea, .no-copy a[href^="tel:"], .no-copy a[href^="mailto:"] { -webkit-user-select: text; user-select: text; }
+
+/* 첫 화면 보시는 분 고르기 (2026-12-31): 줄이 하나 늘어도 시작 단추가 첫 화면 안에 보이게 그림을 낮춘다 */
+.home-first #whoPick { max-width: 420px; margin: 0 auto 14px; }
+@media (max-width: 699px) { .art-home { aspect-ratio: 6 / 5; object-fit: cover; object-position: 50% 60%; } }

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!--seo-->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-C6QfrHTkL6fDSLglR52olZZpwGmhwePExcmVdYxsybM=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app https://*.firebaseio.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://claz.kr https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseio.com wss://*.firebaseio.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vAaFQ20fzIUpLYknVlMieDBGIxyHVKLjp6lYQKYUVkA=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app https://*.firebaseio.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://claz.kr https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseio.com wss://*.firebaseio.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="description" content="휴대폰으로 배우는 학부모 학교폭력 예방교육입니다. 초등, 중학교, 고등학교로 나눈 여섯 단원에서 피해 신호, 대화법, 신고 절차를 익힙니다.">
 <link rel="canonical" href="https://home.classmap.kr/">
 <meta property="og:locale" content="ko_KR">
@@ -27,7 +27,7 @@
 <!--/seo-->
   <title>학부모 학교폭력 예방교육, 초·중·고별 여섯 단원 | ClassMap HOME</title>
   <meta name="naver-site-verification" content="c3fd1c66525bfd2323de36822fc94d88e8b76b0e" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261228l">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261228m">
 </head>
 <body>
   <div id="site-nav"></div>
@@ -43,6 +43,7 @@
         <button class="level-tab" data-level="mid">중학교</button>
         <button class="level-tab" data-level="high">고등학교</button>
       </div>
+      <div class="unit-level" id="whoPick" role="group" aria-label="보시는 분"><button type="button" data-who="mom" aria-pressed="false">어머님</button><button type="button" data-who="dad" aria-pressed="false">아버님</button><button type="button" data-who="other" aria-pressed="false">다른 보호자</button></div>
       <a href="course/index.html" class="btn btn-coral" id="btnGo">시작하기</a>
     </div>
     <a href="guide/index.html" class="home-help">지금 일이 생겼다면</a>
@@ -51,12 +52,18 @@
 
   <div id="site-footer"></div>
 
-  <script src="assets/js/icons.js?v=20261228l"></script>
-  <script src="assets/js/progress.js?v=20261228l"></script>
-  <script src="assets/js/nav.js?v=20261228l"></script>
+  <script src="assets/js/icons.js?v=20261228m"></script>
+  <script src="assets/js/progress.js?v=20261228m"></script>
+  <script src="assets/js/nav.js?v=20261228m"></script>
   <script>
     HomeNav.render(0);
     HomeNav.renderFooter(0);
+
+    /* 보시는 분: 이 기기에만 남고, 다시 누르면 취소 */
+    var who = document.querySelectorAll('#whoPick button');
+    function paintWho() { who.forEach(function (b) { var on = b.getAttribute('data-who') === PE.who(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
+    who.forEach(function (b) { b.addEventListener('click', function () { var v = b.getAttribute('data-who'); PE.setWho(PE.who() === v ? '' : v); paintWho(); }); });
+    paintWho();
 
     /* 그림 위에서 짧은 대화가 한 번 오간다 */
     var LINES = {
