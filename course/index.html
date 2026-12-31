@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!--seo-->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-i+LFvmLC8NKUCWAv4PqQgRolq/JTwpsGXVCXpHS0QVU=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app https://*.firebaseio.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://claz.kr https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseio.com wss://*.firebaseio.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-c/x24fZTprZK0Gfy5RVwq+K+1Kkfc8nUph1CReAj68A=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app https://*.firebaseio.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://claz.kr https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseio.com wss://*.firebaseio.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="description" content="관심, 경청, 관계, 디지털, 절차, 대처 여섯 단원으로 학교폭력 신호 알아차리기부터 신고 절차까지 학교급별로 배웁니다. 가입하지 않고 시작합니다.">
 <link rel="canonical" href="https://home.classmapcare.kr/course/">
 <meta property="og:locale" content="ko_KR">
@@ -28,7 +28,7 @@
 <!--/seo-->
 <title>학부모 학교폭력 예방교육 여섯 단원 | ClassMap HOME</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261228f">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261228g">
 <style>
   .entry-section { max-width: 480px; margin: 0 auto; }
   .entry-logo { text-align: center; margin-bottom: 6px; }
@@ -47,7 +47,7 @@
   <noscript><h1 class="page-title">여섯 단원</h1><p>이 브라우저에서는 진행 표시가 되지 않습니다. 단원 글은 읽을 수 있습니다.</p><ol><li><a href="m1.html">관심: 신호 알아차리기</a></li><li><a href="m2.html">경청: 캐묻지 않고 듣기</a></li><li><a href="m6.html">관계: 집에서 기르는 관계의 힘</a></li><li><a href="m3.html">디지털: 화면 속 학교폭력</a></li><li><a href="m4.html">절차: 일이 생겼을 때의 절차</a></li><li><a href="m5.html">대처: 우리 자녀가 학교폭력에 관련됐을 때</a></li></ol></noscript>
   <div id="gateSection" class="hidden">
     <div class="entry-section">
-      <img class="art" src="../assets/img/art/mind.webp" alt="">
+      <img class="art" src="../assets/img/art/m2_elem_t.webp" alt="">
 
       <!-- STEP 1: 학교 코드 -->
       <div id="step1">
@@ -96,6 +96,12 @@
     <h1 class="page-title">여섯 단원</h1>
     <div class="unit-level">
       <button type="button" data-set-level="elem">초등학교</button><button type="button" data-set-level="mid">중학교</button><button type="button" data-set-level="high">고등학교</button></div>
+    <div class="card hidden" id="newTerm">
+      <h2>새 학기가 시작됐습니다</h2>
+      <p>지난 학기에 과정을 마치셨습니다. 이번 학기에도 참여하려면 처음부터 다시 배워 주세요.</p>
+      <p class="small">지난 학기 학습 확인서가 필요하면 먼저 받아 두세요. 시작하면 이 기기에 남은 학습 기록과 지난 학기에 고른 실천이 지워집니다.</p>
+      <button type="button" class="btn btn-primary mt16" id="btnNewTerm">이번 학기 시작하기</button>
+    </div>
     <div class="privacy-note hidden" id="legacyNote"><span class="ico" data-icon="check"></span>
       <span><b>단원이 다섯 개이던 이전 과정을 이미 마치셨습니다.</b> 학습 확인서는 그대로 받을 수 있습니다. 새로 생긴 3단원 "관계"도 살펴보세요.</span></div>
 
@@ -121,11 +127,11 @@
   <div id="site-footer"></div>
 </div>
 
-<script src="../assets/js/icons.js?v=20261228f"></script>
+<script src="../assets/js/icons.js?v=20261228g"></script>
 <script src="../assets/js/firebase-config.js"></script>
-<script src="../assets/js/firebase.js?v=20261228f"></script>
-<script src="../assets/js/progress.js?v=20261228f"></script>
-<script src="../assets/js/nav.js?v=20261228f"></script>
+<script src="../assets/js/firebase.js?v=20261228g"></script>
+<script src="../assets/js/progress.js?v=20261228g"></script>
+<script src="../assets/js/nav.js?v=20261228g"></script>
 <script>
 (function () {
   'use strict';
@@ -258,6 +264,8 @@
       picks.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
     }
 
+    if (HomeDB.hasSchool() && PE.isPastTerm()) { $('newTerm').classList.remove('hidden'); $('btnAgain').classList.add('hidden'); }
+    $('btnNewTerm').addEventListener('click', function () { PE.resetCourse(); location.href = 'index.html'; });
     if (PE.isCourseDone()) $('doneCard').classList.remove('hidden');
     $('btnAgain').addEventListener('click', function () { $('againAsk').classList.remove('hidden'); $('btnAgainYes').focus(); });
     $('btnAgainYes').addEventListener('click', function () { PE.resetCourse(); location.href = 'index.html'; });

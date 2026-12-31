@@ -16,10 +16,10 @@
 <!--/seo-->
 <title>결과 화면 예시 — ClassMap HOME</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261228f">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261228g">
 <style>
-  .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 8px; }
-  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 12px; text-align: center; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0 8px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 6px; text-align: center; }
   .kpi .kv { font-family: var(--font-en); font-size: 2.1rem; font-weight: 800; color: var(--navy-deep); line-height: 1.15; }
   .kpi .kl { font-size: .95rem; } .kpi .ks { font-size: .95rem; font-weight: 700; color: var(--coral-deep); }
   .bar-row { display: grid; grid-template-columns: minmax(0, 9.5em) 1fr 3em; align-items: center; gap: 10px; margin: 8px 0; font-size: .95rem; }
@@ -32,7 +32,7 @@
   @media print {
     body { background: #fff; } #site-nav, .site-footer, .no-print { display: none !important; } .wrap { max-width: 100%; }
     body.print-one #reportStep, body.print-one #authStep { display: none !important; } body.print-one #onePageWrap { display: block !important; }
-    #onePageWrap h2 { font-size: 16pt; text-align: center; margin: 0; } #onePageWrap { font-size: 11pt; line-height: 1.6; }
+    #onePageWrap h2 { font-size: 16pt; text-align: center; margin: 0; } #onePageWrap { font-size: 11pt; line-height: 1.6; } #onePageWrap th { width: 24%; }
   }
 </style>
 </head>
@@ -53,10 +53,10 @@
   <div id="onePageWrap"><div id="onePage"></div></div>
   <div id="site-footer"></div>
 </div>
-<script src="../assets/js/icons.js?v=20261228f"></script>
-<script src="../assets/js/progress.js?v=20261228f"></script>
-<script src="../assets/js/nav.js?v=20261228f"></script>
-<script src="../assets/js/report.js?v=20261228f"></script>
+<script src="../assets/js/icons.js?v=20261228g"></script>
+<script src="../assets/js/progress.js?v=20261228g"></script>
+<script src="../assets/js/nav.js?v=20261228g"></script>
+<script src="../assets/js/report.js?v=20261228g"></script>
 <script>
 HomeNav.render(1);
 HomeNav.renderFooter(1);

@@ -80,7 +80,7 @@
     },
     /* 새 학기에 처음부터 다시 배우기: 이 기기의 진행 표시만 지운다. 학교에 이미 전달된 숫자는 그대로다 */
     resetCourse: function () {
-      Object.keys(localStorage).filter(function (k) { return /^pe_(done_|today_|sent_|cnt_|evt_(m\d|course)|survey_done|cert_)/.test(k); })
+      Object.keys(localStorage).filter(function (k) { return /^pe_(done_|today_|tried_|sent_|cnt_|evt_(m\d|course)|survey_done|cert_)/.test(k); })
         .forEach(function (k) { localStorage.removeItem(k); });
       sessionStorage.removeItem('pe_entered');
     },
@@ -122,6 +122,13 @@
         if (t > latest) latest = t;
       });
       return latest ? new Date(latest) : null;
+    },
+
+    /* 1학기 3월~8월, 2학기 9월~이듬해 2월. 학교는 학기마다 참여를 센다 */
+    termOf: function (d) { var m = d.getMonth() + 1, y = d.getFullYear(); return m < 3 ? (y - 1) + '-2' : y + (m < 9 ? '-1' : '-2'); },
+    isPastTerm: function (now) {
+      var d = PE.isCourseDone() && PE.courseDoneDate();
+      return !!d && PE.termOf(d) !== PE.termOf(now || new Date());
     },
 
     fmtDate: function (d) {
