@@ -180,7 +180,7 @@
       if (localStorage.getItem(key)) return Promise.resolve(false);
       /* 과정 완료를 운영자에게 알림: 학교 이름과 학년만, 이름은 보내지 않음 (2026-12-27) */
       try {
-        if (location.hostname === 'home.classmapcare.kr') fetch('https://claz.kr/api/course-done', {
+        if (location.hostname === 'home.classmap.kr') fetch('https://claz.kr/api/course-done', {
           method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ school: hasSchool() ? (sessionStorage.getItem('pe_schoolName') || school()) : '', grade: grade() })
         }).catch(function () {});

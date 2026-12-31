@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!--seo-->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-S3Pw01IhbsLXZkSoQXDk+p/Rgfv0LhujW6WUHPYbvNM=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app https://*.firebaseio.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://claz.kr https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseio.com wss://*.firebaseio.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-STi7s93V7WjjyIa3m5UrnikyUVTlsT5ym4T5gTn0Fyc=' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app https://*.firebaseio.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://claz.kr https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseio.com wss://*.firebaseio.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#FCF5E9">
@@ -17,7 +17,7 @@
 <title>가정 안내 도구 — ClassMap HOME</title>
 <meta name="description" content="가정통신문 문안, 링크, QR을 만듭니다.">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261228k">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261228l">
 <style>
   @media print { body.print-letter .wrap > *:not(#letterSheet) { display: none !important; } body.print-letter #letterSheet { display: block !important; border: 0; } }
   #letterSheet { white-space: normal; }
@@ -74,19 +74,19 @@
   <a class="text-link" href="index.html">학교용 첫 화면으로</a>
   <div id="site-footer"></div>
 </div>
-<script src="../assets/js/icons.js?v=20261228k"></script>
+<script src="../assets/js/icons.js?v=20261228l"></script>
 <script src="../assets/js/firebase-config.js"></script>
-<script src="../assets/js/firebase.js?v=20261228k"></script>
-<script src="../assets/js/progress.js?v=20261228k"></script>
-<script src="../assets/js/nav.js?v=20261228k"></script>
-<script src="../assets/js/qrcode.js?v=20261228k"></script>
+<script src="../assets/js/firebase.js?v=20261228l"></script>
+<script src="../assets/js/progress.js?v=20261228l"></script>
+<script src="../assets/js/nav.js?v=20261228l"></script>
+<script src="../assets/js/qrcode.js?v=20261228l"></script>
 <script>
 (function () {
   'use strict';
   HomeNav.render(1);
   HomeNav.renderFooter(1);
   var $ = function (id) { return document.getElementById(id); };
-  var BASE = 'https://home.classmapcare.kr/course/index.html';
+  var BASE = 'https://home.classmap.kr/course/index.html';
   var level = 'elem';
   var pre = (new URLSearchParams(location.search).get('s') || '').trim().toUpperCase();
   if (pre) $('kCode').value = pre;
